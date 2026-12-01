@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T15:39:58.134758+00:00",
+  "updatedAt": "2026-12-01T22:47:04.136290+00:00",
   "items": [
     {
       "id": "dubai-winter-2026",
@@ -20,7 +20,7 @@
       "category": "Aviation update",
       "url": "https://caa.go.ug/jambojet-returns-to-uganda-strengthening-regional-connectivity/",
       "publishedAt": "2026-10-01",
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-01",
       "sourceCategories": [
         "CAA News",
         "latest news",
@@ -32,7 +32,7 @@
     {
       "name": "Uganda Civil Aviation Authority",
       "url": "https://caa.go.ug/feed/",
-      "lastSuccessfulCheck": "2026-11-30T15:39:58.134758+00:00"
+      "lastSuccessfulCheck": "2026-12-01T22:47:04.136290+00:00"
     }
   ]
 }
