@@ -94,7 +94,16 @@ export const priceText = (offer: PriceAmounts) => {
   const price = displayPrice(offer);
   return `${price.hasStartingPrice ? 'From ' : ''}${price.amount}`;
 };
-export const priceNote = 'Prices are per person, based on two adults sharing. UGX quote available. Your dates and chosen itinerary determine the final price. Flights, visas and travel insurance are quoted separately.';
+// Owner request, 10 December 2026: lead with the per-night figure so prices read gently.
+// It is the approved package price divided by its nights, rounded up so it never understates
+// the package, and the package total is always shown with it. Charters and quote-only trips
+// (no nights or no approved USD amount) keep the plain package price.
+export const nightlyPrice = (offer: PriceAmounts & { duration?: { nights: number | null } }) => {
+  const nights = offer.duration?.nights;
+  if (offer.priceApproved !== true || usableAmount(offer.fromUGX) || !usableAmount(offer.fromUSD) || !nights || nights < 1) return null;
+  return { amount: usd(Math.ceil(offer.fromUSD / nights)), total: usd(offer.fromUSD), nights };
+};
+export const priceNote = 'Prices are per person, based on two adults sharing. Nightly prices are the package price divided by its nights; packages are sold as a whole. UGX quote available. Your dates and chosen itinerary determine the final price. Flights, visas and travel insurance are quoted separately.';
 export function promotionPrice(offer: EscapeOffer, today = new Date().toISOString().slice(0, 10)) {
   const previous = offer.previousPardusPrice;
   const window = offer.promotionWindow;

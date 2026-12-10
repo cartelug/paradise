@@ -8,7 +8,7 @@ const result = await build({
   entryPoints: [fileURLToPath(new URL('../src/data/offers.ts', import.meta.url))],
   bundle: true, write: false, format: 'esm', platform: 'node', logLevel: 'silent',
 });
-const { displayPrice, priceText, offers, cruiseTypes } = await import(
+const { displayPrice, priceText, nightlyPrice, offers, cruiseTypes } = await import(
   `data:text/javascript;base64,${Buffer.from(result.outputFiles[0].text).toString('base64')}`
 );
 
@@ -52,4 +52,22 @@ test('all six retained offers and four yacht rates keep their exact approved USD
     assert.equal(offer.priceApproved, true);
   }
   assert.deepEqual(cruiseTypes.map(offer => offer.fromUSD), [450, 280, 650, 1200]);
+});
+
+// Owner request, 10 December 2026: lead with a per-night price, rounded up from the approved package total.
+test('packages lead with a per-night price that never understates the approved package total', () => {
+  const expected = { maldives: ['USD 208', 7], seychelles: ['USD 193', 7], dubai: ['USD 163', 4], africa: ['USD 350', 7], zanzibar: ['USD 328', 9], europe: ['USD 369', 8] };
+  for (const [slug, [amount, nights]] of Object.entries(expected)) {
+    const offer = offers.find(item => item.slug === slug);
+    const nightly = nightlyPrice(offer);
+    assert.equal(nightly.amount, amount, slug);
+    assert.equal(nightly.nights, nights, slug);
+    assert.equal(nightly.total, displayPrice(offer).amount, 'the package total stays visible');
+    assert.ok(Number(amount.replace(/\D/g, '')) * nights >= offer.fromUSD, 'rounded up, never down');
+  }
+  // Charters, quote-only trips and unapproved or UGX-led prices keep the plain package display.
+  for (const offer of cruiseTypes) assert.equal(nightlyPrice(offer), null);
+  for (const offer of offers.filter(item => !item.priceApproved || item.fromUSD === null)) assert.equal(nightlyPrice(offer), null);
+  assert.equal(nightlyPrice({ priceApproved: false, fromUSD: 700, duration: { nights: 7 } }), null);
+  assert.equal(nightlyPrice({ priceApproved: true, fromUGX: 5_000_000, fromUSD: 700, duration: { nights: 7 } }), null);
 });

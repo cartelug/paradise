@@ -8,6 +8,11 @@ are unchanged. No “Was” price is shown without a verified previous price and
 window. The suggested new destinations (Kigali, Nairobi, Mauritius, Bali and others) are not
 added: they need pages, pictures and inclusions first.
 
+The owner then asked for prices to lead per night so they don't scare visitors. `nightlyPrice`
+in `offers.ts` (package total ÷ nights, rounded up) drives `OfferPrice` and the Window Seat cards;
+the package total is always shown beside it and the price note explains it. Never show a nightly
+figure without the total, and never round it down.
+
 # Founder portrait replaced — 10 December 2026
 
 Per the launch execution brief (section 03), the owner supplied a new photograph of Saidah

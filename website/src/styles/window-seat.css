@@ -47,6 +47,8 @@
 .ws-from { color: #e7eaf0; }
 .ws-price strong { display: block; color: #fff; font-size: clamp(.875rem, 3.55vw, var(--fs-figure-s)); font-weight: 700; line-height: 1.25; letter-spacing: -.02em; font-family: var(--font-figure); font-variant-numeric: tabular-nums; }
 .ws-basis { margin-top: 3px; }
+/* The quiet unit after the figure ("pp / night"): same face and size as "From", never the bold figure face. */
+.ws-price strong .ws-unit { font-family: var(--font-ui); font-weight: var(--fw-regular); font-size: clamp(.75rem, 2.95vw, var(--fs-body-s)); letter-spacing: normal; white-space: nowrap; }
 .window-seat .ws-trip { display: grid; place-items: center; width: clamp(44px, 10.2vw, 66px); height: clamp(44px, 10.2vw, 66px); min-width: 44px; min-height: 44px; border: 1.5px solid var(--ws-gold); border-radius: 50%; margin: 12px 2px 0; color: var(--ws-gold); }
 .ws-trip .icon { width: 25px; height: 25px; stroke-width: 1.5; }
 .window-seat .ws-price-terms { margin-top: 8px; color: var(--ws-muted); font-size: var(--fs-label); }

@@ -96,6 +96,8 @@ h1 em, h2 em, h3 em, h4 em, .display em { font-weight: inherit; }
 }
 .price strong, .exp-price strong, .yacht-rate strong { white-space: nowrap; }
 .price small, .price-label { font-family: var(--font-ui); }
+/* The quiet unit after a nightly figure ("per night"): reading face, regular weight, small size. */
+.price strong .price-unit { font-family: var(--font-ui); font-weight: var(--fw-regular); font-size: var(--fs-small); letter-spacing: normal; font-variant-numeric: normal; }
 
 /* Hero headline text (its artwork replaces it visually; this is the no-script and image-failure fallback) keeps display tracking. */
 .hero--atlas h1 { letter-spacing: var(--ls-display); }
