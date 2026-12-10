@@ -11,13 +11,13 @@ export const site = {
   founder: {
     name: 'Saidah Namusoke',
     // Only an approved, natural photograph. Null renders no image or placeholder.
-    // The owner's photograph (source-assets/founder-portrait-2026-11-15/), background removed at the owner's request; likeness untouched.
+    // The owner's photograph of 10 December 2026 (source-assets/founder-portrait-2026-12-10/), background removed per the launch brief; likeness untouched, never enlarged.
     portrait: {
-      src: 'images/pardus-founder-saidah-namusoke-cutout-853.webp',
-      srcset: [['images/pardus-founder-saidah-namusoke-cutout-640.webp', 640], ['images/pardus-founder-saidah-namusoke-cutout-853.webp', 853]] as [string, number][],
-      alt: 'Saidah Namusoke, Founder and Managing Director of Pardus Luxury Escapes, standing with folded arms in a black uniform with gold wings and gold cuff stripes.',
-      width: 853,
-      height: 1280,
+      src: 'images/pardus-founder-saidah-namusoke-v2-cutout-716.webp',
+      srcset: [['images/pardus-founder-saidah-namusoke-v2-cutout-640.webp', 640], ['images/pardus-founder-saidah-namusoke-v2-cutout-716.webp', 716]] as [string, number][],
+      alt: 'Saidah Namusoke, Founder and Managing Director of Pardus Luxury Escapes, smiling with folded arms in a navy blazer, cream silk bow blouse and glasses.',
+      width: 716,
+      height: 1074,
     } as { src: string; srcset?: [string, number][]; alt: string; width: number; height: number } | null,
   },
   // Supplied wording: preserve exactly and reuse in terms, forms and briefs.

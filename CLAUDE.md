@@ -1,3 +1,12 @@
+# Founder portrait replaced — 10 December 2026
+
+Per the launch execution brief (section 03), the owner supplied a new photograph of Saidah
+Namusoke and asked for it to replace the website portrait. The user asked for this change to be
+pushed to `main`. The master, the background-removed cut-out (likeness untouched, native
+resolution, never enlarged) and their SHA-256 are in `website/source-assets/founder-portrait-2026-12-10/`.
+The 15 November portrait stays there as history. The same rule applies: never regenerate,
+retouch, animate or crop her face.
+
 # V50 — no Sky Text Bold outside body copy, 15 November 2026
 
 The owner ruled that Sky Text Bold is never used on non-body text: every heading level
