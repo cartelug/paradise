@@ -1,3 +1,13 @@
+# New starting prices — 10 December 2026
+
+The user confirmed that the owner approved new land-only starting prices (per person, two
+sharing, flights quoted separately) and asked for them on the live site. This supersedes the
+“six previously supplied offer prices remain unchanged” rule below. The figures are in
+`website/src/data/offers.ts`, `website/PRICING.md` and `tests/pricing.test.mjs`. Yacht rates
+are unchanged. No “Was” price is shown without a verified previous price and a dated promotion
+window. The suggested new destinations (Kigali, Nairobi, Mauritius, Bali and others) are not
+added: they need pages, pictures and inclusions first.
+
 # Founder portrait replaced — 10 December 2026
 
 Per the launch execution brief (section 03), the owner supplied a new photograph of Saidah

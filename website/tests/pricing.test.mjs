@@ -43,9 +43,9 @@ test('invalid or absent amounts never produce a misleading numeric starting pric
   }
 });
 
-// The new default does not remove the prices the owner had already supplied.
+// The owner approved new land-only starting prices for the six offers on 10 December 2026.
 test('all six retained offers and four yacht rates keep their exact approved USD amounts', () => {
-  const expected = { maldives: 2950, seychelles: 2450, dubai: 1250, africa: 3250, zanzibar: 3950, europe: 3850 };
+  const expected = { maldives: 1450, seychelles: 1350, dubai: 650, africa: 2450, zanzibar: 2950, europe: 2950 };
   for (const [slug, amount] of Object.entries(expected)) {
     const offer = offers.find(item => item.slug === slug);
     assert.equal(offer.fromUSD, amount);

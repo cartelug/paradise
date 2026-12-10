@@ -1,6 +1,6 @@
 # Pardus pricing and currency
 
-The supplied starting prices remain in `src/data/offers.ts`. The six destination figures are USD 2,950 (Maldives), 2,450 (Seychelles), 1,250 (Dubai), 3,250 (East Africa), 3,950 (Safari & Zanzibar) and 3,850 (Europe). Each retains its existing nights, inclusions and per-person/two-sharing basis. Cruise figures retain their separate vessel, duration and guest-count bases.
+The supplied starting prices remain in `src/data/offers.ts`. On 10 December 2026 the owner approved new land-only starting prices (flights quoted separately) for the six destinations: USD 1,450 (Maldives, was 2,950), 1,350 (Seychelles, was 2,450), 650 (Dubai, was 1,250), 2,450 (East Africa, was 3,250), 2,950 (Safari & Zanzibar, was 3,950) and 2,950 (Europe, was 3,850). Each retains its existing nights, inclusions and per-person/two-sharing basis. No “Was” price is shown: that needs `previousPardusPrice` plus a dated `promotionWindow`. Cruise figures retain their separate vessel, duration and guest-count bases.
 
 The redesign brief requests UGX as the primary currency. This checkout contains no approved UGX price list or approved exchange-rate policy. A redesign does not establish those commercial facts, so no numeric conversion has been made. Existing USD starting amounts remain visible, accompanied by “UGX quote available”. The simple enquiry collects UGX budget preferences; its new bands are preference ranges, not converted package prices.
 
