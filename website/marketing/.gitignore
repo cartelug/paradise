@@ -1,0 +1,6 @@
+# Regenerable or heavy launch-film files: screenshots (gather.mjs), audio renders, video output.
+*/assets/shots/
+*/assets/fonts/
+*/audio/*.wav
+*/audio/stems/
+out/

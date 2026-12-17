@@ -1,0 +1,215 @@
+{
+ "url": "http://localhost:8765/paradise/",
+ "title": "Luxury travel from Uganda and East Africa — Pardus",
+ "description": "Travel Curated, Around You. Bespoke luxury travel from Uganda and East Africa: island escapes, safaris, city stays, ocean cruises and private yachts, personally arranged.",
+ "themeColor": [
+  "#050c1a"
+ ],
+ "text_colors": [
+  [
+   "#0b1626",
+   190
+  ],
+  [
+   "#ecd7a8",
+   30
+  ],
+  [
+   "#b4c0d0",
+   29
+  ],
+  [
+   "#6b4d16",
+   27
+  ],
+  [
+   "#33445b",
+   27
+  ],
+  [
+   "#09283f",
+   22
+  ],
+  [
+   "#dce3ee",
+   19
+  ],
+  [
+   "#ffffff",
+   17
+  ],
+  [
+   "#d9bc82",
+   15
+  ],
+  [
+   "#aebbcc",
+   15
+  ]
+ ],
+ "background_colors": [
+  [
+   "#0b1d35",
+   91
+  ],
+  [
+   "#fcfaf6",
+   50
+  ],
+  [
+   "#dfded2",
+   35
+  ],
+  [
+   "#f3efe4",
+   20
+  ],
+  [
+   "#050c1a",
+   20
+  ],
+  [
+   "#f9f5eb",
+   19
+  ],
+  [
+   "#09283f",
+   1
+  ],
+  [
+   "#d9bc82",
+   1
+  ],
+  [
+   "#e4c58d",
+   1
+  ],
+  [
+   "#0a1628",
+   0
+  ]
+ ],
+ "font_families": [
+  [
+   "MTN Brighter Sans",
+   266
+  ],
+  [
+   "Sky Text",
+   247
+  ]
+ ],
+ "font_weights": [
+  [
+   "MTN Brighter Sans 700",
+   262
+  ],
+  [
+   "Sky Text 400",
+   245
+  ],
+  [
+   "MTN Brighter Sans 400",
+   3
+  ],
+  [
+   "Sky Text 300",
+   2
+  ],
+  [
+   "MTN Brighter Sans 900",
+   1
+  ]
+ ],
+ "css_vars": {
+  "--midnight": "#050c1a",
+  "--abyss": "#081528",
+  "--deep": "#0b1d35",
+  "--navy": "#0e2744",
+  "--lagoon": "#0b3d4a",
+  "--teal": "#168a93",
+  "--aqua": "#62c9c5",
+  "--gold": "#d9bc82",
+  "--gold-soft": "#ecd7a8",
+  "--gold-deep": "#b08d4a",
+  "--gold-ink": "#6b4d16",
+  "--ember": "#f0a24b",
+  "--ivory": "#f6f1e7",
+  "--paper": "#fbf8f2",
+  "--sand": "#ebe2cf",
+  "--ink": "#0b1626",
+  "--ink-2": "#33445b",
+  "--mist": "#b4c0d0",
+  "--mist-2": "#8b9bb0",
+  "--line-dark": "#ecd7a833",
+  "--line-light": "#0b162624",
+  "--font-ui": "\"Sky Text\", \"Sky Text Fallback\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+  "--font-display": "\"MTN Brighter Sans\", \"MTN Brighter Sans Fallback\", \"Sky Text\", \"Sky Text Fallback\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+  "--font-title": "var(--font-display)",
+  "--font-figure": "var(--font-display)",
+  "--gutter": "clamp(20px, 5.2vw, 76px)",
+  "--max": "1280px",
+  "--radius-s": "10px",
+  "--radius": "16px",
+  "--radius-l": "26px",
+  "--header-h": "68px",
+  "--ease": "cubic-bezier(.2, .75, .18, 1)",
+  "--ease-in-out": "cubic-bezier(.7, 0, .18, 1)",
+  "--focus": "#f3d99b",
+  "--anim-quick": ".22s",
+  "--anim-base": ".6s",
+  "--anim-slow": "1.1s",
+  "--anim-ease": "var(--ease)",
+  "--motion-press": ".12s",
+  "--motion-state": ".18s",
+  "--motion-arrive": ".48s",
+  "--motion-ease": "cubic-bezier(.22, 1, .36, 1)",
+  "--fs-label": "clamp(.75rem, .7292rem + .0926vw, .8125rem)",
+  "--fs-small": "clamp(.875rem, .8542rem + .0926vw, .9375rem)",
+  "--fs-body-s": "clamp(.9688rem, .9479rem + .0926vw, 1.0312rem)",
+  "--fs-body": "clamp(1.0312rem, .9896rem + .1852vw, 1.1562rem)",
+  "--fs-lead": "clamp(1.1875rem, 1.1146rem + .3241vw, 1.4062rem)",
+  "--fs-h4": "clamp(1.125rem, 1.0625rem + .2778vw, 1.3125rem)",
+  "--fs-h3": "clamp(1.3125rem, 1.1875rem + .5556vw, 1.6875rem)",
+  "--fs-h2-s": "clamp(1.5625rem, 1.3542rem + .9259vw, 2.1875rem)",
+  "--fs-h2": "clamp(1.8125rem, 1.4792rem + 1.4815vw, 2.8125rem)",
+  "--fs-title-l": "clamp(1.8125rem, 1.5208rem + 1.2963vw, 2.6875rem)",
+  "--fs-h1": "clamp(2.1875rem, 1.625rem + 2.5vw, 3.875rem)",
+  "--fs-display": "clamp(2.375rem, 1.5833rem + 3.5185vw, 4.75rem)",
+  "--fs-figure-s": "clamp(1.1875rem, 1.1042rem + .3704vw, 1.4375rem)",
+  "--fs-figure": "clamp(1.4375rem, 1.2292rem + .9259vw, 2.0625rem)",
+  "--fs-number": "clamp(1.8125rem, 1.4583rem + 1.5741vw, 2.875rem)",
+  "--fs-nav": ".9375rem",
+  "--fs-who-body": "clamp(1rem, .9583rem + .1852vw, 1.125rem)",
+  "--lh-display": "1.04",
+  "--lh-h1": "1.06",
+  "--lh-h2": "1.1",
+  "--lh-title": "1.22",
+  "--lh-h4": "1.3",
+  "--lh-lead": "1.5",
+  "--lh-body": "1.66",
+  "--lh-long": "1.75",
+  "--lh-body-s": "1.58",
+  "--lh-small": "1.55",
+  "--lh-ui": "1.3",
+  "--lh-label": "1.4",
+  "--lh-figure": "1.12",
+  "--ls-display": "-.02em",
+  "--ls-heading": "-.014em",
+  "--ls-title": "-.008em",
+  "--ls-body": "0",
+  "--ls-small": ".004em",
+  "--ls-ui": ".008em",
+  "--ls-caps": ".15em",
+  "--ls-caps-s": ".1em",
+  "--ls-figure": "-.012em",
+  "--fw-light": "300",
+  "--fw-regular": "400",
+  "--fw-bold": "700",
+  "--measure-narrow": "38ch",
+  "--measure-lead": "46ch",
+  "--measure-body": "50ch",
+  "--measure-long": "52ch"
+ },
+ "wordmark": null
+}

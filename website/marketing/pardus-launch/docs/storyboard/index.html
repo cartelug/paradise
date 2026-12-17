@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pardus launch film storyboard</title>
+<meta name="claude:search" content="A storyboard for a 30 second luxury travel launch film, laid out as a row of tall phone-shaped frames with the real photographs, the words on screen, the camera move and the sound for each shot. Below it are a beat timeline, the price and licence decisions to approve, and the production steps. Also called a shot list, animatic plan or video ad brief.">
+<style>
+@font-face{font-family:Display;src:url(MTNBrighterSans-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Sky;src:url(SkyText-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Sky;src:url(SkyText-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{color-scheme:dark;--deep:#0b1d35;--mid:#050c1a;--navy:#0e2744;--ivory:#f6f1e7;--gold:#d9bc82;--gold-ink:#6b4d16;--ink:#0b1626;--mist:#b4c0d0;--line:#ecd7a833}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--deep);color:var(--ivory);font:16px/1.55 Sky,system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.d{font-family:Display,Sky,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:14px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mist);font-size:17px;margin-top:14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.meta span{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--ivory)}
+.status{color:var(--gold);font-weight:700;margin-top:16px}
+/* storyboard strip */
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,16px);padding:8px max(5vw,16px) 22px;scrollbar-color:var(--gold) transparent}
+.shot{flex:0 0 clamp(230px,24vw,270px);scroll-snap-align:start;display:flex;flex-direction:column;gap:10px}
+.frame{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--mid) center/cover no-repeat;box-shadow:0 10px 30px #0008}
+.frame .t{position:absolute;left:8%;right:8%;top:9%;font-family:Display,sans-serif;color:#fff;font-size:22px;line-height:1.05;text-shadow:0 2px 14px #0009}
+.frame .lab{position:absolute;left:8%;bottom:30%;font-family:Display,sans-serif;font-size:24px;color:#fff;text-shadow:0 2px 14px #000a}
+.frame .lab:before{content:"";display:block;width:28px;height:2px;background:var(--gold);margin-bottom:8px}
+.frame .cr{position:absolute;left:8%;bottom:4%;font-size:9px;color:#fffc}
+.g{color:var(--gold)}
+.no{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.no b{font-family:Display,sans-serif;font-size:20px;color:var(--gold)}
+.no span{font-size:13px;color:var(--mist);font-variant-numeric:tabular-nums}
+.shot h3{font-size:17px}
+.shot dl{margin:0;font-size:13.5px;line-height:1.45;color:var(--mist)}
+.shot dt{color:var(--ivory);font-weight:700;margin-top:6px}
+.shot dd{margin:0}
+.nav{display:flex;gap:10px;padding:0 max(5vw,16px)}
+.nav button{min-width:44px;min-height:44px;border-radius:99px;border:1px solid var(--gold);background:transparent;color:var(--gold);font:700 15px Sky,sans-serif;padding:0 18px;cursor:pointer}
+.nav button:focus-visible{outline:2px solid #f3d99b;outline-offset:3px}
+.note{font-size:13px;color:var(--mist);padding:0 max(5vw,16px)}
+/* special frames */
+.cabin{background:radial-gradient(120% 70% at 50% 45%,#13294a,var(--deep) 60%,var(--mid))}
+.oval{position:absolute;left:21%;right:21%;top:30%;bottom:22%;border-radius:50%/42%;border:5px solid var(--gold);background:center/cover;box-shadow:inset 0 0 18px #000a,0 0 0 9px #0e2744}
+.veil{position:absolute;inset:0 0 50% 0;background:linear-gradient(#f6f1e7f5,#f6f1e7e0 55%,#f6f1e700)}
+.frame .ink{color:var(--ink);text-shadow:none}
+.sc:before,.sc:after{content:"";position:absolute;left:0;right:0;pointer-events:none}
+.sc:before{top:0;height:38%;background:linear-gradient(#05101fa8,#05101f00)}
+.sc:after{bottom:0;height:50%;background:linear-gradient(#05101f00,#05101fb0)}
+.frame>*{z-index:1}
+.card{position:absolute;left:7%;right:7%;top:7%;background:var(--ivory);color:var(--ink);border-radius:10px;padding:10px 12px;font-family:Display,sans-serif;font-size:15px;line-height:1.3}
+.arch{position:absolute;left:16%;right:16%;top:30%;bottom:0;border-radius:999px 999px 0 0;border:2px solid var(--gold);background:var(--navy) bottom/88% auto no-repeat;overflow:hidden}
+.arch:after{content:"";position:absolute;inset:8px;border:1px solid var(--line);border-radius:inherit;border-bottom:0}
+.who{position:absolute;left:8%;right:8%;bottom:4%;text-align:center;background:var(--deep);padding:6px;border-radius:6px;font-size:12px;color:var(--ivory)}
+.who b{display:block;font-family:Display,sans-serif;font-size:14px}
+.rows{position:absolute;left:6%;right:6%;top:22%;display:grid;gap:8px}
+.row{display:grid;grid-template-columns:38% 1fr;gap:8px;align-items:center}
+.win{aspect-ratio:3/4;border-radius:50%/40%;border:3px solid var(--gold);background:center/cover}
+.price{font-family:Display,sans-serif;font-size:12px;line-height:1.25;color:var(--ivory)}
+.price b{display:block;font-size:15px;color:var(--gold)}
+.price i{font-style:normal;font-family:Sky,sans-serif;font-size:10.5px;color:var(--mist)}
+.small{position:absolute;left:6%;right:6%;bottom:3%;font-size:8.5px;line-height:1.35;color:var(--mist)}
+.endlogo{position:absolute;left:12%;right:12%;top:26%;height:22%;background:url(img/logo.svg) center/contain no-repeat}
+.tag{position:absolute;left:0;right:0;top:50%;text-align:center;font-family:Display,sans-serif;color:var(--gold);font-size:14px}
+.pill{position:absolute;left:50%;top:60%;transform:translateX(-50%);background:var(--gold);color:var(--ink);border-radius:99px;padding:9px 16px;font-family:Display,sans-serif;font-size:14px;white-space:nowrap;display:flex;gap:8px;align-items:center}
+.pill svg{width:18px;height:18px}
+.url{position:absolute;left:0;right:0;top:70%;text-align:center;font-size:13px;color:var(--ivory)}
+.thumbs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;margin-top:6px}
+.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:3px;display:block}
+/* timeline */
+.tl{display:flex;height:54px;border-radius:10px;overflow:hidden;margin-top:6px}
+.tl a{display:flex;align-items:flex-end;padding:6px;font:700 12px Sky,sans-serif;color:var(--ink);text-decoration:none;border-right:1px solid var(--deep);background:var(--ivory)}
+.tl a:nth-child(even){background:#e9dfc8}
+.tl a.k{background:var(--gold)}
+.secs{display:flex;margin-top:6px;font-size:12.5px;line-height:1.3;color:var(--mist)}
+.secs small{display:block;font-size:11.5px;font-variant-numeric:tabular-nums}
+.secs span{border-left:2px solid var(--gold);padding-left:6px}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--mist);margin-top:4px;font-variant-numeric:tabular-nums}
+/* lower sections */
+.light{background:var(--ivory);color:var(--ink)}
+.light .lede,.light p{color:#33445b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:22px}
+.dec{border-top:2px solid var(--gold-ink);padding-top:12px}
+.dec .rec{font-weight:700;color:var(--gold-ink);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;counter-reset:s}
+.steps div{background:var(--navy);border-radius:12px;padding:16px}
+.steps b{display:block;font-family:Display,sans-serif;font-size:18px;color:var(--gold);margin-bottom:4px}
+.steps span{font-size:14.5px;color:var(--mist)}
+.lic{width:100%;border-collapse:collapse;font-size:14.5px}
+.lic td,.lic th{text-align:left;padding:9px 8px;border-bottom:1px solid #0b162620;vertical-align:top}
+.lic th{font-size:13px;color:#33445b}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.strip{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>“Choose your view.” <span class="g">Pardus launch film</span></h1>
+  <p class="lede">The viewer takes the window seat. An aircraft window opens on the Pardus world, every destination is a view you can choose, and the film closes on the three priced windows from the homepage before the logo draws itself along its own flight path.</p>
+  <div class="meta"><span>30 s, plus a 15 s cutdown</span><span>9:16 first, then 1:1 and 16:9</span><span>Original score, 112 bpm</span><span>No voice-over</span><span>Every picture from the site’s own licensed library</span></div>
+  <p class="status">Plan for approval. Nothing has been animated or rendered yet.</p>
+ </div>
+</header>
+
+<section aria-label="Storyboard">
+ <div class="nav"><button id="prev" type="button" aria-label="Previous shot">Previous</button><button id="next" type="button" aria-label="Next shot">Next</button></div>
+ <div class="strip" id="strip"></div>
+ <p class="note">Frames are sketches: the real pictures with approximate type. Motion, light and final layout come in the build.</p>
+</section>
+
+<section class="band" aria-labelledby="tlh">
+ <div class="wrap">
+  <h2 id="tlh">30 seconds, cut on the beat</h2>
+  <p class="lede">56 beats at 112 bpm, one beat every 0.54 s. Something new lands every two seconds; big changes sit on the downbeats.</p>
+  <div class="tl" id="tl" role="list"></div>
+  <div class="secs" id="secs"></div>
+ </div>
+</section>
+
+<section class="band light" aria-labelledby="dech">
+ <div class="wrap">
+  <h2 id="dech">Four decisions for the owner</h2>
+  <div class="grid">
+   <div class="dec"><h3>Show prices in the ad</h3><p>Shot 11 shows Dubai USD 163 a night (USD 650 for 4 nights), Seychelles USD 193 (USD 1,350 for 7) and Maldives USD 208 (USD 1,450 for 7), per person, two sharing, land only. These are the approved prices of 10 December, read from the site when the film is rendered.</p><p class="rec">Recommended: yes</p></div>
+   <div class="dec"><h3>The gorilla photograph</h3><p>A real Bwindi photograph, strong for a Ugandan brand. Its CC BY-SA licence needs the on-screen credit (planned) and has share-alike terms.</p><p class="rec">Recommended: keep it for organic posts; swap it for a royalty-free picture in paid ads</p></div>
+   <div class="dec"><h3>A contact line on the end card</h3><p>The site has no verified phone or WhatsApp number yet, so the end card shows only pardusescapes.com.</p><p class="rec">Supply a verified WhatsApp number to add it</p></div>
+   <div class="dec"><h3>Social handles</h3><p>The Instagram and TikTok profiles aren’t on the site yet. Once shared, they sit under the web address on the end card.</p><p class="rec">Optional</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band light" aria-labelledby="lich" style="padding-top:0">
+ <div class="wrap">
+  <h2 id="lich">Pictures and their licences</h2>
+  <p>Nothing new needs buying. The free stock-video sites refused automated access in this session and no Pexels key was added, so no shot depends on stock video. Four shots (Zanzibar, Maldives, East Africa and the yacht) can take a real moving clip later if one is supplied.</p>
+  <div class="scroll"><table class="lic stack">
+   <thead><tr><th>Pictures</th><th>Source</th><th>Terms</th></tr></thead>
+   <tbody id="lic"></tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="nexth">
+ <div class="wrap">
+  <h2 id="nexth">After approval</h2>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<script>
+{
+const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12h10M13 8l4 4-4 4"/></svg>';
+const shots=[
+ {b:[0,4],t:'0.0–2.1',n:'Hook: the window seat',f:`<div class="frame cabin"><div class="t">Leave <span class="g">ordinary.</span></div><div class="oval" style="background-image:url(img/s01.webp)"></div></div>`,m:'The window shade snaps up on the first beat; the words rise letter by letter.',o:'The window rim grows past the edges: we push through the glass.',s:'Shade latch and air rush, a soft thud, a gold tick.'},
+ {b:[4,8],t:'2.1–4.3',n:'Through the glass',f:`<div class="frame" style="background-image:url(img/s01.webp)"><div class="veil"></div><div class="t ink">Leave <span style="color:#6b4d16">ordinary.</span></div></div>`,m:'A slow dolly in. The leopard is never moved or cut.',o:'A thin gold flight path arcs across and wipes to Zanzibar.',s:'Pad swell; a sub hit on the drop.'},
+ {b:[8,12],t:'4.3–6.4',n:'Drop: Zanzibar',f:`<div class="frame sc" style="background-image:url(img/s03.webp)"><div class="t">From Africa to the world.</div><div class="lab">Zanzibar</div></div>`,m:'A drone-like drift right and in.',o:'An oval window opens from the centre into the Maldives.',s:'Log drum and shakers come in.'},
+ {b:[12,16],t:'6.4–8.6',n:'Maldives',f:`<div class="frame sc" style="background-image:url(img/s04.webp)"><div class="lab">Maldives</div></div>`,m:'Tilt down the jetty.',o:'Whip pan: both pictures on screen as they pass.',s:'Whip.'},
+ {b:[16,20],t:'8.6–10.7',n:'Seychelles',f:`<div class="frame sc" style="background-image:url(img/s05.webp)"><div class="lab">Seychelles</div></div>`,m:'Drift right past the granite boulders.',o:'Vertical whip down into Dubai’s reflection.',s:'Whip.'},
+ {b:[20,24],t:'10.7–12.9',n:'Dubai',f:`<div class="frame sc" style="background-image:url(img/s06.webp)"><div class="lab">Dubai</div></div>`,m:'Tilt up from the water to the towers.',o:'The gold flight path hands night lights over to golden savannah.',s:'A tick, then a wipe swish.'},
+ {b:[24,28],t:'12.9–15.0',n:'East Africa',f:`<div class="frame sc" style="background-image:url(img/s07.webp)"><div class="lab">East Africa</div></div>`,m:'A slow push towards the herd.',o:'Scale cut from the wide herd to a close face.',s:'A low drum roll.'},
+ {b:[28,32],t:'15.0–17.1',n:'Uganda gorillas',f:`<div class="frame sc" style="background-image:url(img/s08.webp)"><div class="lab">Uganda gorillas</div><div class="cr">Photo: Charles J. Sharp, CC BY-SA 4.0</div></div>`,m:'A very slow push to the eyes.',o:'Hard cut into the quick-fire.',s:'A breath-in riser.'},
+ {b:[32,40],t:'17.1–21.4',n:'What Pardus arranges',f:`<div class="frame sc" style="background-image:url(img/s09.webp)"><div class="card">Island escapes.<br>Safaris.<br>City stays.<br>Ocean cruises.<br>Private yachts.</div></div>`,m:'One picture per beat, each punching in slightly, while the list builds line by line.',o:'The last cut lands on the navy arch.',s:'Hats double; a tick on every cut.',x:'<div class="thumbs">'+[0,1,2,3,4,5,6,7].map(i=>`<img src="img/q${i}.webp" alt="" loading="lazy">`).join('')+'</div>'},
+ {b:[40,44],t:'21.4–23.6',n:'Personally curated',f:`<div class="frame" style="background:var(--deep)"><div class="t g" style="text-align:center">Personally curated.</div><div class="arch" style="background-image:url(img/founder.webp)"></div><div class="who"><b>Saidah Namusoke</b>Founder and Managing Director</div></div>`,m:'Her portrait is still, at native size. Only the gold line and the type move around her.',o:'The arch’s outline splits into three window ovals.',s:'Breakdown: pad and the kalimba motif, a soft bell.'},
+ {b:[44,48],t:'23.6–25.7',n:'Choose your view: the offer',f:`<div class="frame" style="background:var(--deep)"><div class="t" style="text-shadow:none">Choose your view.</div><div class="rows">${[['dubai','Dubai','USD 163 a night','USD 650 for 4 nights'],['seychelles','Seychelles','USD 193 a night','USD 1,350 for 7 nights'],['maldives','Maldives','USD 208 a night','USD 1,450 for 7 nights']].map(r=>`<div class="row"><div class="win" style="background-image:url(img/w-${r[0]}.webp)"></div><div class="price">${r[1]}<b>${r[2]}</b><i>${r[3]}</i></div></div>`).join('')}</div><div class="small">Per person, two adults sharing. Land only; flights quoted separately.</div></div>`,m:'The windows slide in; the price plates cut in on a beat and then hold perfectly still.',o:'The windows slide out as the gold flight path sweeps in.',s:'The groove returns; three soft taps, no hit on a price.'},
+ {b:[48,56],t:'25.7–30.0',n:'End card',f:`<div class="frame" style="background:radial-gradient(90% 60% at 50% 40%,#13294a,var(--deep))"><div class="endlogo" role="img" aria-label="Pardus Luxury Escapes logo"></div><div class="tag">Travel Curated, Around You</div><div class="pill">Plan your escape ${arrow}</div><div class="url">pardusescapes.com</div><div class="small">Prices per person, two adults sharing. Land only: flights, visas and travel insurance quoted separately. Subject to availability and your written proposal.</div></div>`,m:'The logo is revealed along its gold flight path, then everything holds still for the last two seconds.',o:'Ends on the held card.',s:'Low boom and shimmer; the kalimba hook resolves.'}
+];
+const strip=document.getElementById('strip');
+strip.innerHTML=shots.map((s,i)=>`<article class="shot" id="shot-${i+1}"><div class="no"><b>${i+1}</b><span>${s.t} s · beats ${s.b[0]}–${s.b[1]}</span></div>${s.f}<h3>${s.n}</h3><dl><dt>Motion</dt><dd>${s.m}</dd><dt>Into the next shot</dt><dd>${s.o}</dd><dt>Sound</dt><dd>${s.s}</dd></dl>${s.x||''}</article>`).join('');
+document.getElementById('tl').innerHTML=shots.map((s,i)=>`<a role="listitem" href="#shot-${i+1}" class="${[0,2,9,11].includes(i)?'k':''}" style="flex:${s.b[1]-s.b[0]}" title="${s.n}">${i+1}</a>`).join('');
+document.getElementById('secs').innerHTML=[['Intro',8,'0'],['Drop: the views',24,'4.3 s'],['Lift',8,'17.1 s'],['Founder',4,'21.4 s'],['Offer',4,'23.6 s'],['End card',8,'25.7–30 s']].map(([n,w,t])=>`<span style="flex:${w}">${n}<small>${t}</small></span>`).join('');
+document.getElementById('lic').innerHTML=[
+ ['Phone hero scenes, window art, travel illustrations','Owner-supplied, generated for Pardus','Illustrative; never labelled as a named resort'],
+ ['Zanzibar, Maldives, Seychelles, Dubai, East Africa, Europe and yacht photographs','Unsplash photographers, already credited on the site','Unsplash License: commercial use, no credit needed'],
+ ['Ocean cruise','Unsplash, Alonso Reyes','Unsplash License'],
+ ['Uganda gorilla','Charles J. Sharp, via Wikimedia','CC BY-SA 4.0: on-screen credit'],
+ ['Founder portrait','Owner’s photograph, 10 December','Still, native size or smaller, never retouched'],
+ ['Logo and the two typefaces','The approved logo and the owner’s font licence','Used exactly as supplied']
+].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+document.getElementById('steps').innerHTML=[
+ ['Score','Compose the amapiano-feel track in code on the same 112 bpm grid.'],
+ ['Build','Twelve scenes, each composed for 9:16, 1:1 and 16:9; prices read from the site’s data.'],
+ ['Critique ×3','Contact sheets and phone-size sheets per format, fixing the three worst problems each round until every score is 8+.'],
+ ['Brand checks','Complete leopards, a still founder portrait, exact prices that never move, no stray glyphs.'],
+ ['Deliver','30 s and 15 s in all three formats, mastered sound, posters.']
+].map(([h,t])=>`<div><b>${h}</b><span>${t}</span></div>`).join('');
+const step=d=>{const w=strip.querySelector('.shot').getBoundingClientRect().width+18;strip.scrollBy({left:d*w,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+strip.tabIndex=0;strip.setAttribute('aria-label','Storyboard frames');
+strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+}
+</script>
+</body>
+</html>
