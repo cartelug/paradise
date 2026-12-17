@@ -10,6 +10,28 @@ Idea: the viewer takes the window seat. An aircraft window opens on the Pardus w
 destination is a view you choose. The film closes on the three priced windows from the
 homepage, then the logo draws itself along its own flight path.
 
+## As built (changes from the approved table, made during the critique rounds; see `critique.md`)
+
+- **Score.** An original amapiano-inflected score composed in code (`audio/score.py`). The end accent moved from b48 to
+  **b50**, on the hook's resolution, so the offer runs **b44–50** (prices on screen about 2.5 s) and the end card **b50–56**.
+  The chord change at b48 now has light crossing the three windows' glass (the figures beside them never move).
+- **Shot 1, the window seat.** The leopard is never cut by the cabin wall. On 16x9 the window (800x920) frames the whole
+  animal from `coast-desktop`. On 9x16 and 1x1 the leopard stands at the picture's right edge, so the window shows the
+  luggage and the coast, and the push through the glass reveals the leopard whole. A gold flight path draws across the
+  wall from frame 0.
+- **Shot 9, quick-fire.** One picture per beat, as planned. The list card builds one line per two beats; the last line is gold.
+- **Shot 10 to 11.** A match cut: on b44 the founder's arch becomes the Seychelles window, and Dubai and the Maldives
+  slide out from behind it. Price plates cut in on b45 and hold still.
+- **Shot 12.** The logo is revealed by the gold wipe itself (b49.25–50), the tagline lands on b51, the pill on the
+  final chord (b52), and everything holds still from about b52.6.
+- **Gold wipes.** 0.75 beat long, landing on the downbeat, with a warm trail so the flight path survives motion blur.
+- **15 s cut.** Built from the same scenes with time shifts (`../pardus-launch-15/film.js`, `scenes.js`):
+  - hook (b0–4, played 1.31x faster so the push lands on the drop);
+  - the leopard, whole, on the drop (b4);
+  - Zanzibar with “From Africa to the world.”, then Maldives, Seychelles, Dubai and East Africa, about 2 beats each;
+  - the offer (b16–22);
+  - the end card on the hook's resolution (b22–28), held still from about b24.8.
+
 Asset paths are relative to `website/`. `sa/` = `website/source-assets/`.
 
 | # | beats | time (s) | shot | on screen (asset) | motion | out (transition) | sound (hits) |

@@ -1,0 +1,24 @@
+{
+ "source": "website/src/data/offers.ts",
+ "dubai": {
+  "nights": 4,
+  "total": 650,
+  "nightly": 163,
+  "totalText": "USD 650",
+  "nightlyText": "USD 163"
+ },
+ "seychelles": {
+  "nights": 7,
+  "total": 1350,
+  "nightly": 193,
+  "totalText": "USD 1,350",
+  "nightlyText": "USD 193"
+ },
+ "maldives": {
+  "nights": 7,
+  "total": 1450,
+  "nightly": 208,
+  "totalText": "USD 1,450",
+  "nightlyText": "USD 208"
+ }
+}

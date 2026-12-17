@@ -1,6 +1,6 @@
 # Pardus Luxury Escapes launch video: plan
 
-Status: **plan for approval** (17 December 2026). Nothing has been animated or rendered yet.
+Status: **approved and built** (17 December 2026). The shot list was approved; the 30 s film and the 15 s cut are rendered in all three formats. Changes made during the build are listed under “As built” in `shotlist.md`.
 Shot list: [`shotlist.md`](shotlist.md) · look and guardrails: [`style_guide.md`](style_guide.md)
 
 ## What we deliver
@@ -95,6 +95,25 @@ host `api.pexels.com`, the bare key in the `Authorization` header with no prefix
    at native size or smaller and still, the prices match `nightlyPrice` and hold still, and there are no
    arrow glyphs or emoji.
 5. **Render, mix and master** all formats, posters, then the 15 s cutdown.
+
+### As built: the commands (run from `website/marketing/`)
+
+`S` is the motion-reel skill folder. Both films share `pardus-launch/scenes.js`, so a fix to a scene
+reaches both. The 15 s cut lives in `pardus-launch-15/` and borrows the 30 s film's fonts and assets.
+
+```bash
+node pardus-launch/prepare.mjs                                   # pictures, logo, prices.json from offers.ts
+MOTION_REEL_SKILL=$S uv run -q pardus-launch/audio/score.py         # 30 s score + beats.json
+MOTION_REEL_SKILL=$S uv run -q pardus-launch/audio/score.py --cut 15  # 15 s score into pardus-launch-15/
+for film in pardus-launch pardus-launch-15; do
+  for f in 9x16 16x9 1x1; do node $S/scripts/render.mjs --film $film --format $f --video-only --workers 4; done
+  node $S/scripts/sfx.mjs $film && node $S/scripts/mix.mjs $film   # -14 LUFS, -1 dBTP, muxed finals
+  for f in 9x16 16x9 1x1; do node $S/scripts/render.mjs --film $film --poster --format $f; done
+done
+```
+
+Review tools: `--contact`, `--strip a:b:8 --name <cut>` (seconds), `--at t1,t2`, and
+`--hits` followed by `uv run $S/scripts/sync.py <film>`. The critique rounds are in each film's `docs/critique.md`.
 
 ## Launch rollout (suggested)
 
