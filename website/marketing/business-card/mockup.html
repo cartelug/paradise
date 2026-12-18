@@ -2,69 +2,183 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Saidah Namusoke business card: presentation</title>
-<!-- Presentation mockup of the two printed sides (out/*.png), rendered by build.mjs as out/Saidah-Namusoke-card-mockup.jpg.
-     The thin gold edge on the front card shows the optional gilded-edge finish. -->
+<title>Saidah Namusoke business card: mockups</title>
+<!--
+  Photographic mockups of the printed card, rendered by build.mjs from the foil renders in out/.
+  ?scene=hero    both faces on travertine under a palm shadow, in perspective, with gilded edges (1920 x 1080).
+  ?scene=detail  a close, low view of the back: the window seat and the contact table (1920 x 1080).
+  ?scene=front   a stack of cards, front up, on deep navy (1920 x 1080).
+  Everything is drawn here: stone, palm shadow, card thickness and light. Deterministic (seeded noise).
+-->
 <style>
-  * { box-sizing: border-box; margin: 0; }
-  html, body { width: 1800px; height: 1200px; overflow: hidden; }
-  body {
-    position: relative;
-    background:
-      radial-gradient(1400px 1000px at 22% 18%, #f7f2e9 0%, #ece4d6 45%, #d8ccb9 100%);
-  }
-  /* Paper-stone grain. */
-  .grain { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.32; mix-blend-mode: multiply; }
-  /* Soft window light falling across the table. */
-  .light { position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 38%, rgba(0, 0, 0, 0) 62%, rgba(60, 40, 20, 0.10) 100%); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #d9cbb3; }
+  .stage { position: absolute; inset: 0; perspective: 2300px; perspective-origin: 50% 20%; overflow: hidden; }
+  .table { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+  .plane { position: absolute; transform-style: preserve-3d; }
+  .stone { position: absolute; left: -2600px; top: -2200px; width: 5200px; height: 4400px; background: #e3d5bd; }
+  .stone svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-  .card {
-    position: absolute;
-    width: 760px; height: 492px; /* 85 x 55 mm */
-    border-radius: 7px;
-    background-size: cover;
-  }
-  .card::after { /* paper sheen */
-    content: ''; position: absolute; inset: 0; border-radius: inherit;
-    background: linear-gradient(120deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 40%, rgba(0, 0, 0, 0.06));
-  }
-  .back-card {
-    left: 110px; top: 560px;
-    transform: rotate(-7deg);
-    background-image: url('out/Saidah-Namusoke-card-back.png');
-    box-shadow:
-      0 1px 1px rgba(40, 28, 12, 0.35),
-      0 6px 10px rgba(40, 28, 12, 0.16),
-      0 28px 60px rgba(40, 28, 12, 0.22);
-  }
-  .front-card {
-    left: 900px; top: 130px;
-    transform: rotate(9deg);
-    background-image: url('out/Saidah-Namusoke-card-front.png');
-    outline: 1.6px solid #c9a660; outline-offset: -0.8px;
-    box-shadow:
-      0 1px 1px rgba(20, 14, 6, 0.45),
-      0 10px 16px rgba(20, 14, 6, 0.20),
-      0 42px 80px rgba(20, 14, 6, 0.30);
-  }
-  /* A second front card beneath, offset, so the stack reads as a box of printed cards. */
-  .stack {
-    left: 912px; top: 146px;
-    transform: rotate(11.5deg);
-    background: #0a1a30;
-    outline: 1.4px solid #b8954f; outline-offset: -0.7px;
-    box-shadow: 0 1px 1px rgba(20, 14, 6, 0.4), 0 18px 36px rgba(20, 14, 6, 0.22);
-  }
+  .card { position: absolute; width: var(--w); height: calc(var(--w) * 55 / 85); transform-style: preserve-3d; }
+  .card .face, .card .edge, .card .shadow { position: absolute; inset: 0; border-radius: calc(var(--w) * 0.026); }
+  .card .face { background: var(--img) center / 100% 100% no-repeat; transform: translateZ(var(--t)); }
+  .card .face::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(var(--light-angle, 125deg), rgba(255, 250, 235, 0.16), rgba(255, 250, 235, 0) 38%, rgba(0, 0, 0, 0) 62%, rgba(10, 8, 4, 0.10)); }
+  .card .edge { background: var(--edge); }
+  .card .shadow { background: rgba(38, 26, 12, 0.55); filter: blur(calc(var(--w) * 0.03)); transform: translate(calc(var(--w) * 0.018), calc(var(--w) * 0.03)) translateZ(0.5px); }
+  .card .contact-shadow { position: absolute; inset: 1px; border-radius: calc(var(--w) * 0.026); background: rgba(30, 20, 8, 0.6); filter: blur(2px); transform: translate(2px, 3px) translateZ(0.6px); }
+
+  .palm { position: absolute; left: -2600px; top: -2200px; width: 5200px; height: 4400px; pointer-events: none; }
+  .light { position: absolute; inset: 0; pointer-events: none; }
+
+  /* Scene: front stack on navy */
+  body.navy { background: #07101f; }
+  body.navy .stone { background: #0a1628; }
 </style>
 </head>
 <body>
-  <svg class="grain" aria-hidden="true">
-    <filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="7" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.30  0 0 0 0.55 0"/></filter>
-    <rect width="100%" height="100%" filter="url(#n)"/>
-  </svg>
-  <div class="light"></div>
-  <div class="card back-card" role="img" aria-label="Back of the card"></div>
-  <div class="card stack" aria-hidden="true"></div>
-  <div class="card front-card" role="img" aria-label="Front of the card"></div>
+<div class="stage">
+  <div class="table" id="table"></div>
+</div>
+<div class="light" id="light"></div>
+
+<script>
+  const scene = new URLSearchParams(location.search).get('scene') || 'hero';
+  const IMG = { front: 'out/Saidah-Namusoke-card-front-foil.png', back: 'out/Saidah-Namusoke-card-back-foil.png' };
+  const NS = 'http://www.w3.org/2000/svg';
+  const table = document.getElementById('table');
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+  const SCENES = {
+    hero: { tilt: 44, rz: 0, y: 40, z: 0, stone: 'travertine', palm: true, light: 'warm',
+      cards: [
+        { face: 'back', w: 900, x: -820, y: -200, rz: -11, edge: '#c9a25a', core: '#0b1d35' },
+        { face: 'front', w: 900, x: 30, y: -560, rz: 8, edge: '#c9a25a', stack: 5, core: '#0b1d35' },
+      ] },
+    detail: { tilt: 56, rz: -6, y: 120, z: 420, stone: 'travertine', palm: true, light: 'warm',
+      cards: [
+        { face: 'front', w: 1150, x: 160, y: -1080, rz: 14, edge: '#c9a25a', stack: 3 },
+        { face: 'back', w: 1380, x: -700, y: -400, rz: -4, edge: '#c9a25a' },
+      ] },
+    front: { tilt: 34, rz: 0, y: 10, z: 0, stone: 'navy', palm: false, light: 'cool',
+      cards: [
+        { face: 'front', w: 1000, x: -520, y: -360, rz: -6, edge: '#c9a25a', stack: 9 },
+        { face: 'back', w: 640, x: 340, y: 40, rz: 12, edge: '#c9a25a' },
+      ] },
+  };
+  const S = SCENES[scene];
+  if (S.stone === 'navy') document.body.classList.add('navy');
+  table.style.transform = `translate3d(0, ${S.y}px, ${S.z}px) rotateX(${S.tilt}deg) rotateZ(${S.rz}deg)`;
+
+  // Stone: travertine banding and pores from layered turbulence, or a deep navy felt.
+  (function stone() {
+    const d = document.createElement('div'); d.className = 'stone';
+    const svg = document.createElementNS(NS, 'svg');
+    if (S.stone === 'travertine') {
+      svg.innerHTML = `
+        <filter id="trav" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.0009 0.0105" numOctaves="4" seed="21" result="band"/>
+          <feColorMatrix in="band" type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.45  0 0 0 0 0.32  0 0 0 0.85 -0.28" result="bandc"/>
+          <feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="2" seed="5" result="pore"/>
+          <feColorMatrix in="pore" type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.34  0 0 0 0 0.24  0 0 0 2.6 -1.75" result="porec"/>
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="8" result="grain"/>
+          <feColorMatrix in="grain" type="matrix" values="0 0 0 0 1  0 0 0 0 0.98  0 0 0 0 0.94  0 0 0 0.10 0" result="grainc"/>
+          <feMerge><feMergeNode in="bandc"/><feMergeNode in="porec"/><feMergeNode in="grainc"/></feMerge>
+        </filter>
+        <rect width="100%" height="100%" fill="#e6d9c2"/>
+        <rect width="100%" height="100%" filter="url(#trav)"/>`;
+    } else {
+      svg.innerHTML = `
+        <filter id="felt" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="4"/>
+          <feColorMatrix type="matrix" values="0 0 0 0 0.3  0 0 0 0 0.42  0 0 0 0 0.6  0 0 0 0.10 0"/>
+        </filter>
+        <rect width="100%" height="100%" fill="#0a1628"/>
+        <rect width="100%" height="100%" filter="url(#felt)"/>`;
+    }
+    d.appendChild(svg);
+    const p = document.createElement('div'); p.className = 'plane'; p.appendChild(d);
+    table.appendChild(p);
+  })();
+
+  // Cards: a face, a thickness of stacked edge layers (gilded on the front), and a soft shadow on the stone.
+  S.cards.forEach((c) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    const stack = c.stack || 1;
+    card.style.cssText = `--w:${c.w}px; --img:url('${IMG[c.face]}'); --edge:${c.edge}; left:${c.x}px; top:${c.y}px; transform: rotateZ(${c.rz}deg);`;
+    const px = c.w / 85; // px per mm
+    const thick = 0.62 * px; // a 600 gsm card is about 0.6 mm
+    const sh = document.createElement('div'); sh.className = 'shadow'; card.appendChild(sh);
+    for (let s = 0; s < stack; s++) {
+      const base = s * thick;
+      // successive cards in a stack sit a touch askew, as a real pile does
+      const wob = s === stack - 1 ? 0 : (mulberry32(31 + s)() - 0.5) * 1.6;
+      const wrap = document.createElement('div');
+      wrap.className = 'plane';
+      wrap.style.cssText = `inset:0; transform: translateZ(${base}px) rotateZ(${wob}deg) translate(${wob * 2}px, ${-wob}px);`;
+      const steps = Math.max(3, Math.round(thick));
+      for (let k = 0; k < steps; k++) {
+        const e = document.createElement('div'); e.className = 'edge';
+        const shade = k / steps;
+        e.style.cssText = `transform: translateZ(${(k / steps) * thick}px); filter: brightness(${0.72 + 0.28 * shade});`;
+        wrap.appendChild(e);
+      }
+      const cs = document.createElement('div'); cs.className = 'contact-shadow'; if (s === 0) wrap.appendChild(cs);
+      const face = document.createElement('div'); face.className = 'face';
+      face.style.setProperty('--t', `${thick}px`);
+      if (s < stack - 1) face.style.backgroundImage = `url('${IMG[c.face]}')`;
+      wrap.appendChild(face);
+      card.appendChild(wrap);
+    }
+    table.appendChild(card);
+  });
+
+  // Palm shadow: fronds drawn as tapered leaflets along curved ribs, softened. Falls across stone and cards.
+  if (S.palm) {
+    const rnd = mulberry32(2026);
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'palm');
+    svg.setAttribute('viewBox', '0 0 5200 4400');
+    let paths = '';
+    const origin = [4300, 300];
+    const fronds = [[208, 2400], [222, 2600], [236, 2300], [196, 2100], [250, 1900], [182, 1700]];
+    fronds.forEach(([deg, len]) => {
+      const a = deg * Math.PI / 180;
+      const bend = (rnd() - 0.5) * 0.5 + 0.18;
+      const p0 = origin, p2 = [origin[0] + Math.cos(a) * len, origin[1] - Math.sin(a) * len * -1];
+      const mid = [(p0[0] + p2[0]) / 2, (p0[1] + p2[1]) / 2];
+      const nx = -Math.sin(a), ny = Math.cos(a);
+      const p1 = [mid[0] + nx * len * bend, mid[1] + ny * len * bend];
+      const at = (t) => [(1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * p1[0] + t * t * p2[0], (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1]];
+      const tan = (t) => { const dx = 2 * (1 - t) * (p1[0] - p0[0]) + 2 * t * (p2[0] - p1[0]); const dy = 2 * (1 - t) * (p1[1] - p0[1]) + 2 * t * (p2[1] - p1[1]); const m = Math.hypot(dx, dy); return [dx / m, dy / m]; };
+      // rib
+      let rib = '';
+      for (let t = 0; t <= 1.0001; t += 0.02) { const [x, y] = at(t); rib += (t === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1); }
+      paths += `<path d="${rib}" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round"/>`;
+      for (let t = 0.12; t < 0.99; t += 0.03 + rnd() * 0.012) {
+        const [x, y] = at(t); const [tx, ty] = tan(t);
+        for (const side of [-1, 1]) {
+          const ang = (52 + rnd() * 14) * Math.PI / 180 * side;
+          const dx = tx * Math.cos(ang) - ty * Math.sin(ang), dy = tx * Math.sin(ang) + ty * Math.cos(ang);
+          const L = len * 0.42 * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.05)), 0.55) * (0.85 + rnd() * 0.3);
+          const droop = 0.18 * L;
+          const ex = x + dx * L + tx * droop * 0.3, ey = y + dy * L + ty * droop * 0.3 + droop * 0.25;
+          const cx = x + dx * L * 0.5 + (-dy) * 10 * side, cy = y + dy * L * 0.5 + dx * 10 * side;
+          const w = 22 + rnd() * 10;
+          const bx = -dy * w / 2, by = dx * w / 2;
+          paths += `<path d="M${(x + bx).toFixed(1)} ${(y + by).toFixed(1)} Q${(cx + bx).toFixed(1)} ${(cy + by).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)} Q${(cx - bx).toFixed(1)} ${(cy - by).toFixed(1)} ${(x - bx).toFixed(1)} ${(y - by).toFixed(1)}Z" fill="#000"/>`;
+        }
+      }
+    });
+    svg.innerHTML = `<filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="9"/></filter><g filter="url(#soft)" opacity="0.2">${paths}</g>`;
+    const p = document.createElement('div'); p.className = 'plane'; p.style.transform = 'translateZ(90px)'; p.appendChild(svg);
+    table.appendChild(p);
+  }
+
+  // Light: warm sun from the top left, a gentle vignette.
+  document.getElementById('light').style.background = S.light === 'warm'
+    ? 'radial-gradient(1500px 1000px at 18% 8%, rgba(255, 238, 205, 0.30), rgba(255, 238, 205, 0) 60%), radial-gradient(2200px 1400px at 50% 40%, rgba(0, 0, 0, 0) 55%, rgba(48, 32, 14, 0.30) 100%)'
+    : 'radial-gradient(1300px 900px at 30% 15%, rgba(120, 160, 220, 0.16), rgba(0, 0, 0, 0) 60%), radial-gradient(2200px 1400px at 50% 40%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.55) 100%)';
+</script>
 </body>
 </html>

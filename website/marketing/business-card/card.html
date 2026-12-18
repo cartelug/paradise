@@ -4,13 +4,24 @@
 <meta charset="utf-8">
 <title>Saidah Namusoke — Pardus Luxury Escapes business card</title>
 <!--
-  Business card for Saidah Namusoke, Founder and Managing Director, Pardus Luxury Escapes.
-  Print size: 85 x 55 mm trim, 3 mm bleed on every side (91 x 61 mm page), 4 mm safe area inside the trim.
-  Page 1 is the front (brand side), page 2 the back (personal side).
-  Details: name and title as on the website (site.ts), director@pardusescapes.com, pardusescapes.com,
-  and her mobile, +256 758 922 981, supplied by the user on 18 December 2026 (data-phone on <body>;
-  empty hides the line). The QR code (assets/qr-vcard.svg) holds the same details as Saidah-Namusoke.vcf.
-  Build: node build.mjs  (PDFs and 600 dpi PNGs in out/).
+  Business card for Saidah Namusoke, Founder and Managing Director, Pardus Luxury Escapes. Version 2, 18 December 2026.
+
+  Concept. Front: a passport cover. Deep navy, a tone-on-tone guilloche (the engraved linework of passports
+  and banknotes) and the approved light logo, its gold in foil. Back: the brand's window seat. Ivory cotton
+  with a faint security-paper wave, a typographic contact table, and the save-contact QR code inside a
+  gold-rimmed aircraft window.
+
+  Size: 85 x 55 mm trim, 3 mm bleed (91 x 61 mm page), 4 mm safe area. Page 1 front, page 2 back.
+
+  Modes (query string):
+    (none)        print artwork, flat colours: foil areas in their gold ink colour, all vector.
+    ?finish=foil  presentation: foil areas rendered as metallic foil with a slight deboss, paper texture.
+    ?mask=foil    foil plate for the printer: foil areas solid black on white, nothing else.
+    ?guides       trim (red) and safe area (blue) for checking.
+
+  Details: name and title as on the website (website/src/data/site.ts), director@pardusescapes.com and
+  pardusescapes.com; mobile +256 758 922 981, supplied by the user on 18 December 2026. The QR code
+  (assets/qr-vcard.svg, from qr.py) holds the same details as Saidah-Namusoke.vcf.
 -->
 <style>
   @font-face { font-family: 'MTN Brighter Sans'; src: url('assets/MTNBrighterSans-Bold.woff2') format('woff2'); font-weight: 700; font-display: block; }
@@ -19,211 +30,243 @@
   @font-face { font-family: 'Sky Text'; src: url('assets/SkyText-Bold.woff2') format('woff2'); font-weight: 700; font-display: block; }
 
   :root {
-    --bleed: 3mm;
-    --trim-w: 85mm;
-    --trim-h: 55mm;
-    --safe: 4mm;
-    --navy: #0b1d35;
-    --midnight: #050c1a;
-    --bezel: #14305a;
-    --ivory: #f6f1e7;
-    --gold: #d9bc82;
-    --gold-soft: #ecd7a8;
-    --gold-print: #a87b14;
+    --bleed: 3mm; --trim-w: 85mm; --trim-h: 55mm; --safe: 4mm;
+    --navy: #0b1d35; --midnight: #040b18; --ivory: #f5efe3; --glass: #fbf8f1;
+    --gold-on-navy: #d8b57e;   /* the logo's own gold (light colourway) */
+    --gold-on-ivory: #a2761a;  /* printed gold ink on ivory, dark enough to read */
     --ink: #0b1d35;
+    --foil: linear-gradient(112deg, #8d6a2c 0%, #c9a257 14%, #f4e3b1 27%, #b98f43 40%, #fff2c9 50%, #b28741 61%, #e6cb8a 76%, #9a7633 90%, #d9bc7c 100%);
     --display: 'MTN Brighter Sans', Arial, sans-serif;
     --ui: 'Sky Text', Arial, sans-serif;
   }
   @page { size: 91mm 61mm; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: #2a2a2a; }
+  html, body { background: #262626; }
   body { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-synthesis: none; text-rendering: geometricPrecision; }
   @media print { html, body { background: none; } }
   @media screen { body { display: grid; gap: 8mm; padding: 8mm; justify-content: center; } }
 
-  .side {
-    position: relative;
-    width: calc(var(--trim-w) + 2 * var(--bleed));
-    height: calc(var(--trim-h) + 2 * var(--bleed));
-    overflow: hidden;
-    break-after: page;
-  }
+  .side { position: relative; width: calc(var(--trim-w) + 2 * var(--bleed)); height: calc(var(--trim-h) + 2 * var(--bleed)); overflow: hidden; break-after: page; }
   .side:last-child { break-after: auto; }
-  /* The trim box: everything is laid out in trim coordinates. */
   .trim { position: absolute; left: var(--bleed); top: var(--bleed); width: var(--trim-w); height: var(--trim-h); }
+  .pattern { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .abs { position: absolute; }
 
-  /* FRONT: the brand side. Deep navy, the approved light logo over a faint meridian globe. */
-  .front {
-    background:
-      radial-gradient(60mm 42mm at 50% 46%, rgba(30, 66, 116, 0.55), rgba(20, 48, 90, 0) 70%),
-      radial-gradient(120mm 80mm at 50% 50%, var(--navy) 35%, var(--midnight) 100%);
-  }
-  .front .globe { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .front .lockup {
-    position: absolute; left: 0; right: 0; top: 12.2mm;
-    display: flex; flex-direction: column; align-items: center;
-  }
-  .front .logo { width: 49mm; height: auto; display: block; }
+  /* Foil artwork from an SVG: flat <img> for print; a masked foil fill in the presentation and the plate. */
+  .art { position: absolute; }
+  .art img { display: block; width: 100%; height: auto; }
+  .art .sheen { display: none; position: absolute; inset: 0; -webkit-mask: var(--src) center / 100% 100% no-repeat; mask: var(--src) center / 100% 100% no-repeat; }
+
+  /* FRONT ---------------------------------------------------------------- */
+  .front { background: radial-gradient(70mm 48mm at 50% 44%, #12294b 0%, var(--navy) 55%, var(--midnight) 100%); }
+  .front .logo { left: 17.5mm; top: 13.1mm; width: 50mm; height: 20.83mm; }
+  .front .logo img { position: absolute; inset: 0; }
   .front .tagline {
-    margin-top: 4.4mm;
-    font: 700 6.4pt/1 var(--display);
-    letter-spacing: 0.035em;
-    color: var(--gold);
+    left: 0; right: 0; top: 39.9mm; text-align: center;
+    font: 700 5.7pt/1 var(--display); letter-spacing: 0.27em; text-transform: uppercase; padding-left: 0.27em;
+    color: var(--gold-on-navy);
   }
 
-  /* BACK: the personal side. Ivory stock, details on the left, a navy panel with the contact code on the right. */
+  /* BACK ----------------------------------------------------------------- */
   .back { background: var(--ivory); color: var(--ink); }
-  .back .panel {
-    position: absolute; top: 0; bottom: 0; right: 0;
-    width: calc(31mm + var(--bleed));
-    background:
-      radial-gradient(40mm 40mm at 70% 30%, rgba(30, 66, 116, 0.5), rgba(20, 48, 90, 0) 70%),
-      linear-gradient(180deg, var(--navy), var(--midnight));
-  }
-  .back .panel::before {
-    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 0.35mm;
-    background: linear-gradient(180deg, rgba(217, 188, 130, 0.25), var(--gold) 30%, var(--gold) 70%, rgba(217, 188, 130, 0.25));
-  }
-  .back .panel-inner {
-    position: absolute; left: 54mm; top: 0; width: 27mm; height: 55mm;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-  }
-  .back .mark { width: 19mm; height: auto; display: block; }
-  .back .qr {
-    margin-top: 3.4mm;
-    width: 21.2mm; height: 21.2mm;
-    padding: 1.4mm;
-    background: var(--ivory);
-    border-radius: 1.4mm;
-  }
-  .back .qr img { display: block; width: 18.4mm; height: 18.4mm; image-rendering: pixelated; }
-  .back .qr-caption {
-    margin-top: 2.3mm;
-    font: 700 4.9pt/1 var(--display);
-    letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--gold);
-  }
+  .back .symbol { left: 6.8mm; top: 7mm; width: 17mm; height: 3.7mm; }
+  .back .name { left: 7mm; top: 13.9mm; font: 700 13pt/1 var(--display); letter-spacing: -0.01em; white-space: nowrap; }
+  .back .title { left: 7.1mm; top: 20.3mm; font: 700 5.4pt/1 var(--display); letter-spacing: 0.115em; text-transform: uppercase; color: var(--gold-on-ivory); white-space: nowrap; }
+  .back .rule { left: 7mm; top: 24.7mm; width: 7mm; height: 0.3mm; background: var(--gold-on-navy); }
+  .back .contact { left: 7mm; top: 28.2mm; display: grid; grid-template-columns: 10.6mm auto; row-gap: 2.55mm; align-items: baseline; }
+  .back .contact dt { font: 700 4.7pt/1 var(--display); letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-on-ivory); }
+  .back .contact dd { font: 400 6.7pt/1 var(--ui); letter-spacing: 0.012em; color: var(--ink); white-space: nowrap; }
+  .back .company { left: 7.1mm; top: 46.2mm; font: 700 4.7pt/1 var(--display); letter-spacing: 0.26em; text-transform: uppercase; color: rgba(11, 29, 53, 0.58); white-space: nowrap; }
+  .back .company b { color: var(--gold-on-ivory); font-weight: 700; }
+  .back .window { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .back .qr { left: calc(67.5mm - 8.6mm); top: calc(25.4mm - 8.6mm); width: 17.2mm; height: 17.2mm; }
+  .back .qr img { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+  .back .caption { left: 54mm; width: 27mm; top: 46.2mm; text-align: center; font: 700 4.7pt/1 var(--display); letter-spacing: 0.2em; padding-left: 0.2em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
 
-  .back .details { position: absolute; left: 7mm; top: 0; width: 46mm; height: 55mm; }
-  .back .name {
-    position: absolute; left: 0; top: 11.2mm;
-    font: 700 13.2pt/1 var(--display);
-    letter-spacing: -0.005em;
-    color: var(--ink);
-    white-space: nowrap;
-  }
-  .back .role {
-    position: absolute; left: 0; top: 18.6mm;
-    font: 700 5.3pt/1.25 var(--display);
-    letter-spacing: 0.13em; text-transform: uppercase;
-    color: var(--gold-print);
-    white-space: nowrap;
-  }
-  .back .rule { position: absolute; left: 0; top: 23.6mm; width: 9mm; height: 0.35mm; background: var(--gold-print); }
-  .back .contact { position: absolute; left: 0; top: 27.4mm; list-style: none; display: grid; row-gap: 2.35mm; }
-  .back .contact li { display: flex; align-items: center; gap: 2.2mm; font: 400 6.9pt/1 var(--ui); letter-spacing: 0.01em; color: var(--ink); white-space: nowrap; }
-  .back .contact li[hidden] { display: none; }
-  .back .contact svg { width: 2.9mm; height: 2.9mm; flex: none; overflow: visible; }
-  .back .company {
-    position: absolute; left: 0; bottom: 6.6mm;
-    font: 700 4.9pt/1 var(--display);
-    letter-spacing: 0.24em; text-transform: uppercase;
-    color: rgba(11, 29, 53, 0.62);
-    white-space: nowrap;
-  }
-  .back .company b { color: var(--gold-print); font-weight: 700; }
+  /* PRESENTATION: metallic foil, slight deboss, paper texture. */
+  body.foil .art img.gold { visibility: hidden; }
+  body.foil .art .sheen { display: block; background: var(--foil); background-size: var(--card-w) var(--card-h); background-position: var(--bx) var(--by); filter: drop-shadow(0 0.09mm 0.04mm rgba(0, 0, 0, 0.45)) drop-shadow(0 -0.05mm 0.03mm rgba(255, 245, 215, 0.25)); }
+  body.foil .foil-text { color: transparent; background: var(--foil); background-size: var(--card-w) var(--card-h); background-position: var(--bx) var(--by); -webkit-background-clip: text; background-clip: text; }
+  body.foil .rule.foil-block { background: var(--foil); background-size: var(--card-w) var(--card-h); background-position: var(--bx) var(--by); }
+  .texture { display: none; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  body.foil .texture { display: block; }
 
-  /* Guides for the screen preview only: trim (solid) and safe area (dashed). Never printed, never in the PNGs. */
-  body.guides .side::after {
-    content: ''; position: absolute; left: var(--bleed); top: var(--bleed); width: var(--trim-w); height: var(--trim-h);
-    outline: 0.2mm solid #ff2d55; pointer-events: none;
-  }
-  body.guides .side::before {
-    content: ''; position: absolute; z-index: 2; left: calc(var(--bleed) + var(--safe)); top: calc(var(--bleed) + var(--safe));
-    width: calc(var(--trim-w) - 2 * var(--safe)); height: calc(var(--trim-h) - 2 * var(--safe));
-    outline: 0.2mm dashed #00c2ff; pointer-events: none;
-  }
+  /* FOIL PLATE: foil areas black, everything else gone. */
+  body.mask .side { background: #fff !important; }
+  body.mask .side * { visibility: hidden; }
+  body.mask .foil-text, body.mask .foil-block, body.mask .art.foil, body.mask .art.foil *, body.mask .window, body.mask .window .rim { visibility: visible; }
+  body.mask .art.foil img.ink { visibility: hidden; }
+  body.mask .foil-text { color: #000 !important; background: none !important; }
+  body.mask .foil-block { background: #000 !important; }
+  body.mask .window :not(.rim) { visibility: hidden; }
+  body.mask .front .pattern, body.mask .front .pattern .seal-rim { visibility: visible; }
+  body.mask .front .pattern :not(.seal-rim):not(defs):not(defs *) { visibility: hidden; }
+  body.mask .front .pattern .seal-rim { stroke: #000 !important; }
+  body.mask .window .rim { stroke: #000 !important; }
+
+  /* Guides (screen preview only). */
+  body.guides .side::after { content: ''; position: absolute; left: var(--bleed); top: var(--bleed); width: var(--trim-w); height: var(--trim-h); outline: 0.2mm solid #ff2d55; pointer-events: none; z-index: 5; }
+  body.guides .side::before { content: ''; position: absolute; z-index: 5; left: calc(var(--bleed) + var(--safe)); top: calc(var(--bleed) + var(--safe)); width: calc(var(--trim-w) - 2 * var(--safe)); height: calc(var(--trim-h) - 2 * var(--safe)); outline: 0.2mm dashed #00c2ff; pointer-events: none; }
 </style>
 </head>
 <body data-phone="+256 758 922 981">
 
 <section class="side front" aria-label="Front">
-  <svg class="globe" viewBox="0 0 91 61" aria-hidden="true"></svg>
+  <svg class="pattern" viewBox="0 0 91 61" aria-hidden="true"></svg>
   <div class="trim">
-    <div class="lockup">
-      <img class="logo" src="assets/pardus-light.svg" alt="Pardus Luxury Escapes">
-      <p class="tagline">Travel Curated, Around You</p>
+    <div class="art foil logo" style="--src: url('assets/pardus-light-gold.svg')">
+      <img class="ink" src="assets/pardus-light-ivory.svg" alt="">
+      <img class="gold" src="assets/pardus-light-gold.svg" alt="Pardus Luxury Escapes">
+      <div class="sheen"></div>
     </div>
+    <p class="abs tagline foil-text">Travel Curated, Around You</p>
   </div>
+  <svg class="texture" viewBox="0 0 91 61" preserveAspectRatio="none" aria-hidden="true"><filter id="tx-front" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="2.6" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0"/></filter><rect width="91" height="61" filter="url(#tx-front)"/></svg>
 </section>
 
 <section class="side back" aria-label="Back">
-  <div class="panel"></div>
+  <svg class="pattern" viewBox="0 0 91 61" aria-hidden="true"></svg>
+  <svg class="window" viewBox="0 0 91 61" aria-hidden="true"></svg>
   <div class="trim">
-    <div class="details">
-      <h1 class="name">Saidah Namusoke</h1>
-      <p class="role">Founder and Managing Director</p>
-      <span class="rule"></span>
-      <ul class="contact">
-        <li class="phone" hidden>
-          <svg viewBox="0 0 24 24" fill="none" stroke="#a87b14" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h2.6l1.6 4.3-2.1 1.4a11.6 11.6 0 0 0 6.1 6.1l1.4-2.1 4.3 1.6v2.6a2.1 2.1 0 0 1-2.3 2.1A16.8 16.8 0 0 1 4.5 5.8a2.1 2.1 0 0 1 2.1-2.3Z"/></svg>
-          <span class="phone-number"></span>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="#a87b14" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="1.6"/><path d="m3.6 6.4 8.4 6.4 8.4-6.4"/></svg>
-          <span>director@pardusescapes.com</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="#a87b14" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><ellipse cx="12" cy="12" rx="3.7" ry="8.6"/><path d="M3.6 9.2h16.8M3.6 14.8h16.8"/></svg>
-          <span>pardusescapes.com</span>
-        </li>
-      </ul>
-      <p class="company"><b>Pardus</b> Luxury Escapes</p>
+    <div class="art foil symbol" style="--src: url('assets/pardus-symbol-gold.svg')">
+      <img class="gold" src="assets/pardus-symbol-gold.svg" alt="">
+      <div class="sheen"></div>
     </div>
-    <div class="panel-inner">
-      <img class="mark" src="assets/pardus-symbol-gold.svg" alt="">
-      <div class="qr"><img src="assets/qr-vcard.svg" alt="QR code: save Saidah Namusoke's contact"></div>
-      <p class="qr-caption">Save my contact</p>
-    </div>
+    <h1 class="abs name">Saidah Namusoke</h1>
+    <p class="abs title">Founder and Managing Director</p>
+    <span class="abs rule foil-block"></span>
+    <dl class="abs contact">
+      <dt class="phone-row">Mobile</dt><dd class="phone-row phone-number"></dd>
+      <dt>Email</dt><dd>director@pardusescapes.com</dd>
+      <dt>Web</dt><dd>pardusescapes.com</dd>
+    </dl>
+    <p class="abs company"><b>Pardus</b> Luxury Escapes</p>
+    <div class="abs qr"><img src="assets/qr-vcard.svg" alt="QR code: save Saidah Namusoke's contact"></div>
+    <p class="abs caption">Save my contact</p>
   </div>
+  <svg class="texture" viewBox="0 0 91 61" preserveAspectRatio="none" aria-hidden="true"><filter id="tx-back" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.9" numOctaves="3" seed="11"/><feColorMatrix values="0 0 0 0 0.42  0 0 0 0 0.36  0 0 0 0 0.27  0 0 0 0.07 0"/></filter><rect width="91" height="61" filter="url(#tx-back)"/></svg>
 </section>
 
 <script>
-  // Meridian globe (the same motif as the website's opening). Static and deterministic.
-  function globe(svg, { cx, cy, r, tilt, edge, meridian, latitude, equator, color = '#d9bc82' }) {
-    const ns = 'http://www.w3.org/2000/svg';
-    const g = document.createElementNS(ns, 'g');
-    g.setAttribute('transform', `rotate(${tilt} ${cx} ${cy})`);
-    g.setAttribute('fill', 'none');
-    g.setAttribute('stroke', color);
-    g.setAttribute('stroke-width', '0.12');
-    const add = (tag, attrs, op) => {
-      const el = document.createElementNS(ns, tag);
-      for (const k in attrs) el.setAttribute(k, typeof attrs[k] === 'number' ? attrs[k].toFixed(3) : attrs[k]);
-      el.setAttribute('stroke-opacity', op);
-      g.appendChild(el);
-    };
-    add('circle', { cx, cy, r }, edge);
-    for (let k = 1; k <= 5; k++) add('ellipse', { cx, cy, rx: r * Math.cos(k * 15 * Math.PI / 180), ry: r }, meridian);
-    add('line', { x1: cx, y1: cy - r, x2: cx, y2: cy + r }, meridian);
-    for (const phi of [-60, -40, -20, 0, 20, 40, 60]) {
-      const y = cy + r * Math.sin(phi * Math.PI / 180), hw = r * Math.cos(phi * Math.PI / 180);
-      add('line', { x1: cx - hw, y1: y, x2: cx + hw, y2: y }, phi === 0 ? equator : latitude);
-    }
-    svg.appendChild(g);
+  const params = new URLSearchParams(location.search);
+  if (params.get('finish') === 'foil') document.body.classList.add('foil');
+  if (params.get('mask') === 'foil') {
+    document.body.classList.add('mask');
+    // The plate keeps the foil artwork vector: each gold layer is reloaded with its fill set to black.
+    document.querySelectorAll('.art.foil img.gold').forEach(async (img) => {
+      const svgText = await (await fetch(img.getAttribute('src'))).text();
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgText.replace(/fill="#[0-9a-f]{6}"/gi, 'fill="#000"'));
+    });
   }
-  globe(document.querySelector('.front .globe'), { cx: 45.5, cy: 30.5, r: 34, tilt: -18, edge: 0.24, meridian: 0.10, latitude: 0.075, equator: 0.16 });
+  if (params.has('guides')) document.body.classList.add('guides');
 
-  // Optional verified phone or WhatsApp number: set data-phone on <body> (e.g. "+256 7xx xxx xxx").
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (parent, tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+  const f = (v) => v.toFixed(3);
+
+  // Wave field: the fine parallel engraving of security paper. Deterministic.
+  function waves(svg, { y0, y1, step, a1, l1, a2, l2, phase, stroke, width, opacity, x0 = 0, x1 = 91 }) {
+    let d = '';
+    for (let y = y0, j = 0; y <= y1; y += step, j++) {
+      for (let x = x0; x <= x1 + 1e-6; x += 0.35) {
+        const yy = y + a1 * Math.sin(2 * Math.PI * x / l1 + j * phase) + a2 * Math.sin(2 * Math.PI * x / l2 - j * phase * 0.6);
+        d += (x === x0 ? 'M' : 'L') + f(x) + ' ' + f(yy);
+      }
+    }
+    return el(svg, 'path', { d, fill: 'none', stroke, 'stroke-width': width, 'stroke-opacity': opacity, 'stroke-linejoin': 'round' });
+  }
+  // Guilloche rosette band: n phase-shifted copies of r = R + A sin(k theta + phase).
+  function rosette(svg, { cx, cy, R, A, k, n, stroke, width, opacity, squash = 1 }) {
+    let d = '';
+    const steps = 1440;
+    for (let i = 0; i < n; i++) {
+      const ph = 2 * Math.PI * i / n;
+      for (let s = 0; s <= steps; s++) {
+        const t = 2 * Math.PI * s / steps;
+        const r = R + A * Math.sin(k * t + ph);
+        d += (s === 0 ? 'M' : 'L') + f(cx + r * Math.cos(t)) + ' ' + f(cy + r * Math.sin(t) * squash);
+      }
+    }
+    return el(svg, 'path', { d, fill: 'none', stroke, 'stroke-width': width, 'stroke-opacity': opacity });
+  }
+
+  // FRONT: tone-on-tone engraving, like the blind pattern on a passport cover.
   (function () {
-    const phone = document.body.dataset.phone.trim();
-    if (!phone) return;
-    const li = document.querySelector('.back .contact .phone');
-    li.querySelector('.phone-number').textContent = phone;
-    li.hidden = false;
+    const svg = document.querySelector('.front .pattern');
+    const cx = 45.5, cy = 30.5;
+    // The field stops at the seal. A clip path (page minus ellipse, even-odd) keeps the print PDF vector;
+    // an SVG mask would be rasterised.
+    const SQ = 0.665; // the seal sits inside the 4 mm safe area: 70.4 x 46.8 mm
+    const rx = 35.2, ry = 35.2 * SQ;
+    const clip = el(el(svg, 'defs', {}), 'clipPath', { id: 'front-clear' });
+    el(clip, 'path', { 'clip-rule': 'evenodd', d: `M0 0H91V61H0Z M${cx - rx} ${cy} a${rx} ${ry} 0 1 0 ${2 * rx} 0 a${rx} ${ry} 0 1 0 ${-2 * rx} 0Z` });
+    const field = waves(svg, { y0: -3, y1: 64, step: 0.62, a1: 0.55, l1: 15.5, a2: 0.22, l2: 4.1, phase: 0.21, stroke: '#2a4c7d', width: 0.05, opacity: 0.34 });
+    field.setAttribute('clip-path', 'url(#front-clear)');
+    rosette(svg, { cx, cy, R: 33.3, A: 1.05, k: 40, n: 22, stroke: '#2f5386', width: 0.042, opacity: 0.55, squash: SQ });
+    rosette(svg, { cx, cy, R: 31.3, A: 0.55, k: 64, n: 12, stroke: '#284a7b', width: 0.038, opacity: 0.4, squash: SQ });
+    // the seal's rim: one foil hairline
+    const rim = el(svg, 'ellipse', { cx, cy, rx: 35.2, ry: 35.2 * SQ, fill: 'none', stroke: '#d8b57e', 'stroke-width': 0.18, class: 'seal-rim' });
+    if (document.body.classList.contains('foil')) {
+      const g = el(svg.querySelector('defs'), 'linearGradient', { id: 'front-foil', gradientUnits: 'userSpaceOnUse', x1: 3, y1: 3, x2: 88, y2: 58 });
+      [[0, '#8d6a2c'], [0.14, '#c9a257'], [0.27, '#f4e3b1'], [0.4, '#b98f43'], [0.5, '#fff2c9'], [0.61, '#b28741'], [0.76, '#e6cb8a'], [0.9, '#9a7633'], [1, '#d9bc7c']]
+        .forEach(([o, c]) => el(g, 'stop', { offset: o, 'stop-color': c }));
+      rim.setAttribute('stroke', 'url(#front-foil)');
+    }
   })();
 
-  if (new URLSearchParams(location.search).has('guides')) document.body.classList.add('guides');
+  // BACK: faint security-paper wave on ivory, and the aircraft window around the QR code.
+  (function () {
+    const svg = document.querySelector('.back .pattern');
+    waves(svg, { y0: -3, y1: 64, step: 0.9, a1: 0.6, l1: 19, a2: 0.25, l2: 5.3, phase: 0.17, stroke: '#b89a64', width: 0.05, opacity: 0.2 });
+
+    const win = document.querySelector('.back .window');
+    const defs = el(win, 'defs', {});
+    const g = el(defs, 'linearGradient', { id: 'foil-grad', gradientUnits: 'userSpaceOnUse', x1: 3, y1: 3, x2: 88, y2: 58 });
+    [[0, '#8d6a2c'], [0.14, '#c9a257'], [0.27, '#f4e3b1'], [0.4, '#b98f43'], [0.5, '#fff2c9'], [0.61, '#b28741'], [0.76, '#e6cb8a'], [0.9, '#9a7633'], [1, '#d9bc7c']]
+      .forEach(([o, c]) => el(g, 'stop', { offset: o, 'stop-color': c }));
+    const foil = document.body.classList.contains('foil');
+    const rimColour = foil ? 'url(#foil-grad)' : '#d8b57e';
+    // Window centre in bleed coordinates (trim 67.5, 25.4).
+    const X = 70.5, Y = 28.4;
+    const rr = (w, h, r) => ({ x: f(X - w / 2), y: f(Y - h / 2), width: f(w), height: f(h), rx: f(r), ry: f(r) });
+    // Bezel: navy cabin-wall ring between two gold rims; the glass is lighter ivory.
+    el(win, 'rect', { ...rr(26.2, 34.8, 11.0), fill: '#0b1d35' });
+    el(win, 'rect', { ...rr(23.4, 32.0, 9.6), fill: '#fbf8f1' });
+    if (foil) {
+      // a soft reflection across the glass, kept off the code's modules by the quiet zone
+      const lg = el(defs, 'linearGradient', { id: 'glass-light', x1: 0, y1: 0, x2: 1, y2: 1 });
+      el(lg, 'stop', { offset: 0, 'stop-color': '#ffffff', 'stop-opacity': 0.7 });
+      el(lg, 'stop', { offset: 0.35, 'stop-color': '#ffffff', 'stop-opacity': 0 });
+      el(win, 'rect', { ...rr(23.4, 32.0, 9.6), fill: 'url(#glass-light)' });
+    }
+    el(win, 'rect', { ...rr(26.2, 34.8, 11.0), class: 'rim', fill: 'none', stroke: rimColour, 'stroke-width': 0.22 });
+    el(win, 'rect', { ...rr(23.4, 32.0, 9.6), class: 'rim', fill: 'none', stroke: rimColour, 'stroke-width': 0.18 });
+    // a hairline cabin-wall seam inside the bezel, as on a real window
+    el(win, 'rect', { ...rr(24.8, 33.4, 10.3), fill: 'none', stroke: '#2b4a78', 'stroke-width': 0.08, 'stroke-opacity': 0.9 });
+  })();
+
+  // Mobile number (data-phone on <body>); empty hides the row.
+  (function () {
+    const phone = document.body.dataset.phone.trim();
+    document.querySelectorAll('.phone-row').forEach((n) => { if (!phone) n.remove(); });
+    if (phone) document.querySelector('.phone-number').textContent = phone;
+  })();
+
+  // Foil fills: one light sweep across each card face, so every foil element catches it in the same place.
+  // Run again once the fonts are in, since text boxes move when they load.
+  (function place() {
+    if (!place.armed) { place.armed = true; document.fonts.ready.then(place); }
+    document.querySelectorAll('.side').forEach((side) => {
+      const trim = side.querySelector('.trim').getBoundingClientRect();
+      side.querySelectorAll('.foil-text, .foil-block, .art.foil .sheen').forEach((n) => {
+        const r = n.getBoundingClientRect();
+        n.style.setProperty('--card-w', `${trim.width}px`);
+        n.style.setProperty('--card-h', `${trim.height}px`);
+        n.style.setProperty('--bx', `${trim.left - r.left}px`);
+        n.style.setProperty('--by', `${trim.top - r.top}px`);
+      });
+    });
+  })();
 </script>
 </body>
 </html>

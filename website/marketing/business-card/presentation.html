@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Saidah Namusoke business card, presentation</title>
+<!--
+  The design presented, eight 16:9 pages. build.mjs prints it to out/Saidah-Namusoke-card-presentation.pdf.
+  It uses the renders in out/ (mockups, foil PNGs) and the foil plate thumbnails in .cache/, so run
+  `node build.mjs pngs mockups` first, or just `node build.mjs`.
+-->
+<style>
+  @font-face { font-family: 'MTN Brighter Sans'; src: url('assets/MTNBrighterSans-Bold.woff2') format('woff2'); font-weight: 700; font-display: block; }
+  @font-face { font-family: 'Sky Text'; src: url('assets/SkyText-Light.woff2') format('woff2'); font-weight: 300; font-display: block; }
+  @font-face { font-family: 'Sky Text'; src: url('assets/SkyText-Regular.woff2') format('woff2'); font-weight: 400; font-display: block; }
+  @font-face { font-family: 'Sky Text'; src: url('assets/SkyText-Bold.woff2') format('woff2'); font-weight: 700; font-display: block; }
+  @page { size: 1920px 1080px; margin: 0; }
+  :root {
+    --navy: #0b1d35; --midnight: #040b18; --ivory: #f5efe3; --paper: #efe7d8;
+    --gold: #d8b57e; --gold-ink: #a2761a; --ink: #0b1d35; --muted: #5d6676;
+    --display: 'MTN Brighter Sans', Arial, sans-serif; --ui: 'Sky Text', Arial, sans-serif;
+    --foil: linear-gradient(118deg, #8a6a32 0%, #e9d3a1 22%, #b48a46 40%, #f6e7c3 55%, #a77c3a 72%, #e2c48b 88%, #8f6c30 100%);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #222; }
+  body { font-family: var(--ui); -webkit-font-smoothing: antialiased; font-synthesis: none; }
+  .page { position: relative; width: 1920px; height: 1080px; overflow: hidden; break-after: page; }
+  .page:last-child { break-after: auto; }
+  .navy { background: radial-gradient(1400px 900px at 62% 45%, #12294b 0%, var(--navy) 55%, var(--midnight) 100%); color: var(--ivory); }
+  .ivory { background: var(--ivory); color: var(--ink); }
+  .full { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  .eyebrow { font: 700 17px/1 var(--display); letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); }
+  .ivory .eyebrow { color: var(--gold-ink); }
+  h1, h2 { font-family: var(--display); font-weight: 700; letter-spacing: -0.01em; }
+  h2 { font-size: 72px; line-height: 1.02; margin: 26px 0 30px; }
+  p { font: 400 23px/1.55 var(--ui); max-width: 33em; }
+  .navy p { color: rgba(245, 239, 227, 0.82); }
+  .ivory p { color: #3a4456; }
+  .rule { width: 64px; height: 2px; background: var(--foil); margin: 34px 0; }
+  .folio { position: absolute; left: 120px; right: 120px; bottom: 56px; display: flex; justify-content: space-between; font: 700 13px/1 var(--display); letter-spacing: 0.28em; text-transform: uppercase; opacity: 0.55; }
+
+  /* 1. Cover */
+  .cover .title { position: absolute; left: 120px; top: 104px; }
+  .cover h1 { font-size: 86px; line-height: 1; color: var(--ink); margin: 24px 0 18px; }
+  .cover .sub { font: 400 24px/1.4 var(--ui); color: #4b5466; }
+  .cover .eyebrow { color: var(--gold-ink); }
+  .cover .folio { color: var(--ink); }
+
+  /* 2. The idea */
+  .idea .copy { position: absolute; left: 120px; top: 200px; width: 700px; }
+  .idea .faces { position: absolute; right: 120px; top: 120px; width: 880px; height: 840px; }
+  .idea .faces img { position: absolute; width: 680px; border-radius: 14px; box-shadow: 0 40px 80px rgba(0, 0, 0, 0.45), 0 6px 16px rgba(0, 0, 0, 0.35); }
+  .idea .faces .f { left: 0; top: 0; }
+  .idea .faces .b { right: 0; bottom: 0; }
+  .idea .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; margin-top: 10px; }
+  .idea .pair h3 { font: 700 15px/1 var(--display); letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+  .idea .pair p { font-size: 20px; }
+
+  /* 3 and 4. One face, annotated */
+  .face .art { position: absolute; left: 120px; top: 150px; width: 1180px; }
+  .face .art img { display: block; width: 100%; border-radius: 18px; box-shadow: 0 50px 100px rgba(0, 0, 0, 0.42), 0 8px 20px rgba(0, 0, 0, 0.3); }
+  .ivory.face .art img { box-shadow: 0 50px 90px rgba(60, 42, 12, 0.22), 0 6px 16px rgba(60, 42, 12, 0.18); }
+  .pin { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: var(--foil); color: var(--navy);
+         font: 700 16px/34px var(--display); text-align: center; box-shadow: 0 0 0 3px rgba(11, 29, 53, 0.85), 0 4px 12px rgba(0, 0, 0, 0.4); }
+  .ivory .pin { box-shadow: 0 0 0 3px rgba(245, 239, 227, 0.95), 0 4px 12px rgba(60, 42, 12, 0.35); }
+  .face .notes { position: absolute; left: 1380px; top: 150px; width: 420px; }
+  .face .notes h2 { font-size: 56px; margin: 22px 0 36px; }
+  .face ol { list-style: none; counter-reset: n; }
+  .face li { counter-increment: n; position: relative; padding-left: 56px; margin-bottom: 30px; font: 400 19px/1.5 var(--ui); }
+  .navy.face li { color: rgba(245, 239, 227, 0.82); }
+  .ivory.face li { color: #3a4456; }
+  .face li b { display: block; font: 700 19px/1.3 var(--display); margin-bottom: 4px; color: inherit; }
+  .navy.face li b { color: var(--ivory); }
+  .ivory.face li b { color: var(--ink); }
+  .face li::before { content: counter(n); position: absolute; left: 0; top: -2px; width: 34px; height: 34px; border-radius: 50%; background: var(--foil); color: var(--navy); font: 700 16px/34px var(--display); text-align: center; }
+
+  /* 5 and 6. Mockup with a caption, set in the empty corner of each photograph */
+  .shot .caption { position: absolute; left: 120px; top: 96px; width: 760px; color: var(--ink); }
+  .shot .caption h2 { font-size: 52px; margin: 18px 0 14px; }
+  .shot .caption p { font-size: 21px; color: #3a4456; max-width: 30em; }
+  .shot .caption .eyebrow { color: var(--gold-ink); }
+  .shot.dark .caption { top: 72px; width: auto; color: var(--ivory); }
+  .shot.dark .caption h2 { font-size: 44px; margin: 16px 0 0; white-space: nowrap; }
+  .shot.dark .caption .eyebrow { color: var(--gold); }
+
+  /* 7. Finishes */
+  .finish .copy { position: absolute; left: 120px; top: 150px; width: 620px; }
+  .finish .plates { position: absolute; right: 120px; top: 150px; width: 940px; display: grid; gap: 40px; }
+  .finish .plates figure { display: grid; grid-template-columns: 560px 1fr; gap: 36px; align-items: center; }
+  .finish .plates .thumb { position: relative; width: 560px; height: 362px; border-radius: 10px; overflow: hidden; background: var(--foil); box-shadow: 0 30px 60px rgba(4, 11, 24, 0.28); }
+  .finish .plates .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; filter: invert(1); mix-blend-mode: multiply; }
+  .finish .plates .thumb::after { content: ''; position: absolute; inset: 0; background: var(--navy); mix-blend-mode: screen; }
+  .finish figcaption h3 { font: 700 15px/1 var(--display); letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold-ink); margin-bottom: 14px; }
+  .finish figcaption p { font-size: 19px; }
+  .finish .list { margin-top: 8px; }
+  .finish .list div { display: grid; grid-template-columns: 190px 1fr; gap: 20px; padding: 18px 0; border-top: 1px solid rgba(11, 29, 53, 0.14); font: 400 19px/1.45 var(--ui); color: #3a4456; }
+  .finish .list div:last-child { border-bottom: 1px solid rgba(11, 29, 53, 0.14); }
+  .finish .list dt { font: 700 14px/1.9 var(--display); letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink); }
+
+  /* 8. Specification */
+  .spec h2 { position: absolute; left: 120px; top: 150px; margin: 0; }
+  .spec .eyebrow { position: absolute; left: 120px; top: 110px; }
+  .spec .grid { position: absolute; left: 120px; right: 120px; top: 300px; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 72px; row-gap: 44px; }
+  .spec .cell h3 { font: 700 14px/1 var(--display); letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold); padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid rgba(216, 181, 126, 0.35); }
+  .spec .cell p, .spec .cell li { font: 400 18px/1.55 var(--ui); color: rgba(245, 239, 227, 0.84); max-width: none; }
+  .spec .cell ul { list-style: none; }
+  .spec .cell code { font: 400 16px/1 var(--ui); color: var(--gold); }
+  .swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .swatch { font: 400 13px/1.35 var(--ui); color: rgba(245, 239, 227, 0.8); }
+  .swatch i { display: block; height: 64px; border-radius: 6px; margin-bottom: 10px; box-shadow: inset 0 0 0 1px rgba(245, 239, 227, 0.18); }
+  .spec .folio { color: var(--ivory); }
+  .navy .folio { color: var(--ivory); }
+  .ivory .folio { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<!-- 1. Cover -->
+<section class="page cover">
+  <img class="full" src="out/Saidah-Namusoke-card-mockup-hero.jpg" alt="">
+  <div class="title">
+    <div class="eyebrow">Pardus Luxury Escapes</div>
+    <h1>Saidah Namusoke</h1>
+    <div class="sub">Business card, design and print files. December 2026.</div>
+  </div>
+</section>
+
+<!-- 2. The idea -->
+<section class="page navy idea">
+  <div class="copy">
+    <div class="eyebrow">The idea</div>
+    <h2>Two sides of<br>one journey.</h2>
+    <p>The card is built like the two things every traveller holds before take-off: a passport and a boarding pass to a window seat.</p>
+    <div class="rule"></div>
+    <div class="pair">
+      <div><h3>Front</h3><p>The passport cover. A guilloche seal, the fine engraving used on passports and banknotes, frames the Pardus logo in gold foil.</p></div>
+      <div><h3>Back</h3><p>The window seat. Her details sit in a clean table, and the view through the aircraft window is a code that saves her contact.</p></div>
+    </div>
+  </div>
+  <div class="faces">
+    <img class="f" src="out/Saidah-Namusoke-card-front-foil.png" alt="">
+    <img class="b" src="out/Saidah-Namusoke-card-back-foil.png" alt="">
+  </div>
+  <div class="folio"><span>Saidah Namusoke</span><span>02</span></div>
+</section>
+
+<!-- 3. Front -->
+<section class="page navy face">
+  <div class="art">
+    <img src="out/Saidah-Namusoke-card-front-foil.png" alt="">
+    <!-- pins in trim millimetres: left = x / 85, top = y / 55 -->
+    <span class="pin" style="left: 72%; top: 22%">1</span>
+    <span class="pin" style="left: 8.9%; top: 50%">2</span>
+    <span class="pin" style="left: 6%; top: 9%">3</span>
+    <span class="pin" style="left: 19.4%; top: 73.5%">4</span>
+  </div>
+  <div class="notes">
+    <div class="eyebrow">Front</div>
+    <h2>The passport cover</h2>
+    <ol>
+      <li><b>The Pardus logo, in gold foil</b>The approved light logo, as supplied. The leopard, flight path and “Luxury Escapes” are foil; the PARDUS letters print ivory.</li>
+      <li><b>A guilloche seal</b>Two engraved rosettes inside a foil hairline: the security pattern of a passport, drawn in code.</li>
+      <li><b>A tone-on-tone wave field</b>Navy on navy, felt more than seen, like watermarked paper.</li>
+      <li><b>The tagline, in foil</b>Travel Curated, Around You, tracked wide in MTN Brighter Sans.</li>
+    </ol>
+  </div>
+  <div class="folio"><span>Saidah Namusoke</span><span>03</span></div>
+</section>
+
+<!-- 4. Back -->
+<section class="page ivory face">
+  <div class="art">
+    <img src="out/Saidah-Namusoke-card-back-foil.png" alt="">
+    <span class="pin" style="left: 30.9%; top: 16.4%">1</span>
+    <span class="pin" style="left: 4.4%; top: 29.4%">2</span>
+    <span class="pin" style="left: 4.4%; top: 53.5%">3</span>
+    <span class="pin" style="left: 96%; top: 11%">4</span>
+  </div>
+  <div class="notes">
+    <div class="eyebrow">Back</div>
+    <h2>The window seat</h2>
+    <ol>
+      <li><b>The leopard, in foil</b>The Pardus symbol on its own, a quiet signature above her name.</li>
+      <li><b>Name and title</b>Saidah Namusoke, Founder and Managing Director.</li>
+      <li><b>A contact table</b>Mobile, email and website, labelled in gold so each line is found at a glance.</li>
+      <li><b>The window, and the view</b>A foil-rimmed aircraft window. Scanning the code inside it saves her name, title, company, mobile, email and website to a phone.</li>
+    </ol>
+  </div>
+  <div class="folio"><span>Saidah Namusoke</span><span>04</span></div>
+</section>
+
+<!-- 5. Detail -->
+<section class="page shot">
+  <img class="full" src="out/Saidah-Namusoke-card-mockup-detail.jpg" alt="">
+  <div class="caption">
+    <div class="eyebrow">Detail</div>
+    <h2>Scan to save her contact.</h2>
+    <p>The code is 17 mm across, tested from the print file at 300 and 600 dpi. One scan adds her to a phone's contacts, number included.</p>
+  </div>
+</section>
+
+<!-- 6. The stack -->
+<section class="page shot dark">
+  <img class="full" src="out/Saidah-Namusoke-card-mockup-front.jpg" alt="">
+  <div class="caption">
+    <div class="eyebrow">Finish</div>
+    <h2>Gold where the light catches it, gilded edges on the stack.</h2>
+  </div>
+</section>
+
+<!-- 7. Finishes -->
+<section class="page ivory finish">
+  <div class="copy">
+    <div class="eyebrow">For the printer</div>
+    <h2>Two plates, one gold.</h2>
+    <p>The colour artwork and the foil artwork are separate files at the same size, so the printer lays foil exactly over the gold in the proof.</p>
+    <dl class="list" style="margin-top: 40px">
+      <div><dt>Print file</dt><dd>Saidah-Namusoke-card-print.pdf</dd></div>
+      <div><dt>Foil plate</dt><dd>Saidah-Namusoke-card-foil-plate.pdf. Foil areas in solid black.</dd></div>
+      <div><dt>Crop marks</dt><dd>Saidah-Namusoke-card-cropmarks.pdf, if the printer asks for them.</dd></div>
+    </dl>
+  </div>
+  <div class="plates">
+    <figure>
+      <div class="thumb"><img src=".cache/plate-front.png" alt=""></div>
+      <figcaption><h3>Front plate</h3><p>Logo leopard, flight path and “Luxury Escapes”; the seal's hairline; the tagline.</p></figcaption>
+    </figure>
+    <figure>
+      <div class="thumb"><img src=".cache/plate-back.png" alt=""></div>
+      <figcaption><h3>Back plate</h3><p>The leopard symbol, the short rule under her title, and both rims of the window.</p></figcaption>
+    </figure>
+  </div>
+  <div class="folio"><span>Saidah Namusoke</span><span>07</span></div>
+</section>
+
+<!-- 8. Specification -->
+<section class="page navy spec">
+  <div class="eyebrow">Specification</div>
+  <h2>As built.</h2>
+  <div class="grid">
+    <div class="cell"><h3>Size</h3><p>85 × 55 mm trim. 3 mm bleed on every side; all text and the code sit inside a 4 mm safe area. Corners square, or 2 mm round as in the mockups.</p></div>
+    <div class="cell"><h3>Stock</h3><p>600 gsm cotton, or two 350 gsm sheets duplexed so one face is navy and the other ivory. Soft-touch matte on the navy face.</p></div>
+    <div class="cell"><h3>Foil and edges</h3><p>One gold foil, a soft champagne gold rather than a yellow one, from the foil plate. Gilded gold edges, as shown.</p></div>
+    <div class="cell"><h3>Colour</h3>
+      <div class="swatches">
+        <div class="swatch"><i style="background:#0b1d35"></i>Navy<br><code>#0B1D35</code></div>
+        <div class="swatch"><i style="background:#040b18"></i>Midnight<br><code>#040B18</code></div>
+        <div class="swatch"><i style="background:#f5efe3"></i>Ivory<br><code>#F5EFE3</code></div>
+        <div class="swatch"><i style="background:var(--foil)"></i>Gold foil<br><code>#D8B57E</code></div>
+        <div class="swatch"><i style="background:#a2761a"></i>Gold ink<br><code>#A2761A</code></div>
+      </div>
+    </div>
+    <div class="cell"><h3>Type</h3><p>MTN Brighter Sans Bold for her name, the labels and the tagline. Sky Text Regular for the contact details. Both embedded in the PDFs.</p></div>
+    <div class="cell"><h3>Proof</h3><p>The PDFs are RGB: ask for a CMYK proof and keep the navy deep, not purple. Scan the code on the printed proof with a phone before the full run.</p></div>
+  </div>
+  <div class="folio"><span>Saidah Namusoke · Pardus Luxury Escapes</span><span>08</span></div>
+</section>
+
+</body>
+</html>

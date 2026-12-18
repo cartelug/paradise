@@ -8,3 +8,6 @@ out/
 
 # The business card ships its print files with the source (small PDFs, 600 dpi PNGs, mockup).
 !business-card/out/
+
+# Presentation thumbnails, rebuilt by build.mjs.
+business-card/.cache/
