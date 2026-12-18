@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Saidah Namusoke business card: presentation</title>
+<!-- Presentation mockup of the two printed sides (out/*.png), rendered by build.mjs as out/Saidah-Namusoke-card-mockup.jpg.
+     The thin gold edge on the front card shows the optional gilded-edge finish. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1800px; height: 1200px; overflow: hidden; }
+  body {
+    position: relative;
+    background:
+      radial-gradient(1400px 1000px at 22% 18%, #f7f2e9 0%, #ece4d6 45%, #d8ccb9 100%);
+  }
+  /* Paper-stone grain. */
+  .grain { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.32; mix-blend-mode: multiply; }
+  /* Soft window light falling across the table. */
+  .light { position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 38%, rgba(0, 0, 0, 0) 62%, rgba(60, 40, 20, 0.10) 100%); }
+
+  .card {
+    position: absolute;
+    width: 760px; height: 492px; /* 85 x 55 mm */
+    border-radius: 7px;
+    background-size: cover;
+  }
+  .card::after { /* paper sheen */
+    content: ''; position: absolute; inset: 0; border-radius: inherit;
+    background: linear-gradient(120deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 40%, rgba(0, 0, 0, 0.06));
+  }
+  .back-card {
+    left: 110px; top: 560px;
+    transform: rotate(-7deg);
+    background-image: url('out/Saidah-Namusoke-card-back.png');
+    box-shadow:
+      0 1px 1px rgba(40, 28, 12, 0.35),
+      0 6px 10px rgba(40, 28, 12, 0.16),
+      0 28px 60px rgba(40, 28, 12, 0.22);
+  }
+  .front-card {
+    left: 900px; top: 130px;
+    transform: rotate(9deg);
+    background-image: url('out/Saidah-Namusoke-card-front.png');
+    outline: 1.6px solid #c9a660; outline-offset: -0.8px;
+    box-shadow:
+      0 1px 1px rgba(20, 14, 6, 0.45),
+      0 10px 16px rgba(20, 14, 6, 0.20),
+      0 42px 80px rgba(20, 14, 6, 0.30);
+  }
+  /* A second front card beneath, offset, so the stack reads as a box of printed cards. */
+  .stack {
+    left: 912px; top: 146px;
+    transform: rotate(11.5deg);
+    background: #0a1a30;
+    outline: 1.4px solid #b8954f; outline-offset: -0.7px;
+    box-shadow: 0 1px 1px rgba(20, 14, 6, 0.4), 0 18px 36px rgba(20, 14, 6, 0.22);
+  }
+</style>
+</head>
+<body>
+  <svg class="grain" aria-hidden="true">
+    <filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="7" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.30  0 0 0 0.55 0"/></filter>
+    <rect width="100%" height="100%" filter="url(#n)"/>
+  </svg>
+  <div class="light"></div>
+  <div class="card back-card" role="img" aria-label="Back of the card"></div>
+  <div class="card stack" aria-hidden="true"></div>
+  <div class="card front-card" role="img" aria-label="Front of the card"></div>
+</body>
+</html>

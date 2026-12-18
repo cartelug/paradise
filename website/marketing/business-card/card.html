@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Saidah Namusoke — Pardus Luxury Escapes business card</title>
+<!--
+  Business card for Saidah Namusoke, Founder and Managing Director, Pardus Luxury Escapes.
+  Print size: 85 x 55 mm trim, 3 mm bleed on every side (91 x 61 mm page), 4 mm safe area inside the trim.
+  Page 1 is the front (brand side), page 2 the back (personal side).
+  Details: name and title as on the website (site.ts), director@pardusescapes.com, pardusescapes.com,
+  and her mobile, +256 758 922 981, supplied by the user on 18 December 2026 (data-phone on <body>;
+  empty hides the line). The QR code (assets/qr-vcard.svg) holds the same details as Saidah-Namusoke.vcf.
+  Build: node build.mjs  (PDFs and 600 dpi PNGs in out/).
+-->
+<style>
+  @font-face { font-family: 'MTN Brighter Sans'; src: url('assets/MTNBrighterSans-Bold.woff2') format('woff2'); font-weight: 700; font-display: block; }
+  @font-face { font-family: 'Sky Text'; src: url('assets/SkyText-Light.woff2') format('woff2'); font-weight: 300; font-display: block; }
+  @font-face { font-family: 'Sky Text'; src: url('assets/SkyText-Regular.woff2') format('woff2'); font-weight: 400; font-display: block; }
+  @font-face { font-family: 'Sky Text'; src: url('assets/SkyText-Bold.woff2') format('woff2'); font-weight: 700; font-display: block; }
+
+  :root {
+    --bleed: 3mm;
+    --trim-w: 85mm;
+    --trim-h: 55mm;
+    --safe: 4mm;
+    --navy: #0b1d35;
+    --midnight: #050c1a;
+    --bezel: #14305a;
+    --ivory: #f6f1e7;
+    --gold: #d9bc82;
+    --gold-soft: #ecd7a8;
+    --gold-print: #a87b14;
+    --ink: #0b1d35;
+    --display: 'MTN Brighter Sans', Arial, sans-serif;
+    --ui: 'Sky Text', Arial, sans-serif;
+  }
+  @page { size: 91mm 61mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #2a2a2a; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-synthesis: none; text-rendering: geometricPrecision; }
+  @media print { html, body { background: none; } }
+  @media screen { body { display: grid; gap: 8mm; padding: 8mm; justify-content: center; } }
+
+  .side {
+    position: relative;
+    width: calc(var(--trim-w) + 2 * var(--bleed));
+    height: calc(var(--trim-h) + 2 * var(--bleed));
+    overflow: hidden;
+    break-after: page;
+  }
+  .side:last-child { break-after: auto; }
+  /* The trim box: everything is laid out in trim coordinates. */
+  .trim { position: absolute; left: var(--bleed); top: var(--bleed); width: var(--trim-w); height: var(--trim-h); }
+
+  /* FRONT: the brand side. Deep navy, the approved light logo over a faint meridian globe. */
+  .front {
+    background:
+      radial-gradient(60mm 42mm at 50% 46%, rgba(30, 66, 116, 0.55), rgba(20, 48, 90, 0) 70%),
+      radial-gradient(120mm 80mm at 50% 50%, var(--navy) 35%, var(--midnight) 100%);
+  }
+  .front .globe { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .front .lockup {
+    position: absolute; left: 0; right: 0; top: 12.2mm;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .front .logo { width: 49mm; height: auto; display: block; }
+  .front .tagline {
+    margin-top: 4.4mm;
+    font: 700 6.4pt/1 var(--display);
+    letter-spacing: 0.035em;
+    color: var(--gold);
+  }
+
+  /* BACK: the personal side. Ivory stock, details on the left, a navy panel with the contact code on the right. */
+  .back { background: var(--ivory); color: var(--ink); }
+  .back .panel {
+    position: absolute; top: 0; bottom: 0; right: 0;
+    width: calc(31mm + var(--bleed));
+    background:
+      radial-gradient(40mm 40mm at 70% 30%, rgba(30, 66, 116, 0.5), rgba(20, 48, 90, 0) 70%),
+      linear-gradient(180deg, var(--navy), var(--midnight));
+  }
+  .back .panel::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 0.35mm;
+    background: linear-gradient(180deg, rgba(217, 188, 130, 0.25), var(--gold) 30%, var(--gold) 70%, rgba(217, 188, 130, 0.25));
+  }
+  .back .panel-inner {
+    position: absolute; left: 54mm; top: 0; width: 27mm; height: 55mm;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .back .mark { width: 19mm; height: auto; display: block; }
+  .back .qr {
+    margin-top: 3.4mm;
+    width: 21.2mm; height: 21.2mm;
+    padding: 1.4mm;
+    background: var(--ivory);
+    border-radius: 1.4mm;
+  }
+  .back .qr img { display: block; width: 18.4mm; height: 18.4mm; image-rendering: pixelated; }
+  .back .qr-caption {
+    margin-top: 2.3mm;
+    font: 700 4.9pt/1 var(--display);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .back .details { position: absolute; left: 7mm; top: 0; width: 46mm; height: 55mm; }
+  .back .name {
+    position: absolute; left: 0; top: 11.2mm;
+    font: 700 13.2pt/1 var(--display);
+    letter-spacing: -0.005em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .back .role {
+    position: absolute; left: 0; top: 18.6mm;
+    font: 700 5.3pt/1.25 var(--display);
+    letter-spacing: 0.13em; text-transform: uppercase;
+    color: var(--gold-print);
+    white-space: nowrap;
+  }
+  .back .rule { position: absolute; left: 0; top: 23.6mm; width: 9mm; height: 0.35mm; background: var(--gold-print); }
+  .back .contact { position: absolute; left: 0; top: 27.4mm; list-style: none; display: grid; row-gap: 2.35mm; }
+  .back .contact li { display: flex; align-items: center; gap: 2.2mm; font: 400 6.9pt/1 var(--ui); letter-spacing: 0.01em; color: var(--ink); white-space: nowrap; }
+  .back .contact li[hidden] { display: none; }
+  .back .contact svg { width: 2.9mm; height: 2.9mm; flex: none; overflow: visible; }
+  .back .company {
+    position: absolute; left: 0; bottom: 6.6mm;
+    font: 700 4.9pt/1 var(--display);
+    letter-spacing: 0.24em; text-transform: uppercase;
+    color: rgba(11, 29, 53, 0.62);
+    white-space: nowrap;
+  }
+  .back .company b { color: var(--gold-print); font-weight: 700; }
+
+  /* Guides for the screen preview only: trim (solid) and safe area (dashed). Never printed, never in the PNGs. */
+  body.guides .side::after {
+    content: ''; position: absolute; left: var(--bleed); top: var(--bleed); width: var(--trim-w); height: var(--trim-h);
+    outline: 0.2mm solid #ff2d55; pointer-events: none;
+  }
+  body.guides .side::before {
+    content: ''; position: absolute; z-index: 2; left: calc(var(--bleed) + var(--safe)); top: calc(var(--bleed) + var(--safe));
+    width: calc(var(--trim-w) - 2 * var(--safe)); height: calc(var(--trim-h) - 2 * var(--safe));
+    outline: 0.2mm dashed #00c2ff; pointer-events: none;
+  }
+</style>
+</head>
+<body data-phone="+256 758 922 981">
+
+<section class="side front" aria-label="Front">
+  <svg class="globe" viewBox="0 0 91 61" aria-hidden="true"></svg>
+  <div class="trim">
+    <div class="lockup">
+      <img class="logo" src="assets/pardus-light.svg" alt="Pardus Luxury Escapes">
+      <p class="tagline">Travel Curated, Around You</p>
+    </div>
+  </div>
+</section>
+
+<section class="side back" aria-label="Back">
+  <div class="panel"></div>
+  <div class="trim">
+    <div class="details">
+      <h1 class="name">Saidah Namusoke</h1>
+      <p class="role">Founder and Managing Director</p>
+      <span class="rule"></span>
+      <ul class="contact">
+        <li class="phone" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#a87b14" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h2.6l1.6 4.3-2.1 1.4a11.6 11.6 0 0 0 6.1 6.1l1.4-2.1 4.3 1.6v2.6a2.1 2.1 0 0 1-2.3 2.1A16.8 16.8 0 0 1 4.5 5.8a2.1 2.1 0 0 1 2.1-2.3Z"/></svg>
+          <span class="phone-number"></span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#a87b14" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="1.6"/><path d="m3.6 6.4 8.4 6.4 8.4-6.4"/></svg>
+          <span>director@pardusescapes.com</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#a87b14" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><ellipse cx="12" cy="12" rx="3.7" ry="8.6"/><path d="M3.6 9.2h16.8M3.6 14.8h16.8"/></svg>
+          <span>pardusescapes.com</span>
+        </li>
+      </ul>
+      <p class="company"><b>Pardus</b> Luxury Escapes</p>
+    </div>
+    <div class="panel-inner">
+      <img class="mark" src="assets/pardus-symbol-gold.svg" alt="">
+      <div class="qr"><img src="assets/qr-vcard.svg" alt="QR code: save Saidah Namusoke's contact"></div>
+      <p class="qr-caption">Save my contact</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Meridian globe (the same motif as the website's opening). Static and deterministic.
+  function globe(svg, { cx, cy, r, tilt, edge, meridian, latitude, equator, color = '#d9bc82' }) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const g = document.createElementNS(ns, 'g');
+    g.setAttribute('transform', `rotate(${tilt} ${cx} ${cy})`);
+    g.setAttribute('fill', 'none');
+    g.setAttribute('stroke', color);
+    g.setAttribute('stroke-width', '0.12');
+    const add = (tag, attrs, op) => {
+      const el = document.createElementNS(ns, tag);
+      for (const k in attrs) el.setAttribute(k, typeof attrs[k] === 'number' ? attrs[k].toFixed(3) : attrs[k]);
+      el.setAttribute('stroke-opacity', op);
+      g.appendChild(el);
+    };
+    add('circle', { cx, cy, r }, edge);
+    for (let k = 1; k <= 5; k++) add('ellipse', { cx, cy, rx: r * Math.cos(k * 15 * Math.PI / 180), ry: r }, meridian);
+    add('line', { x1: cx, y1: cy - r, x2: cx, y2: cy + r }, meridian);
+    for (const phi of [-60, -40, -20, 0, 20, 40, 60]) {
+      const y = cy + r * Math.sin(phi * Math.PI / 180), hw = r * Math.cos(phi * Math.PI / 180);
+      add('line', { x1: cx - hw, y1: y, x2: cx + hw, y2: y }, phi === 0 ? equator : latitude);
+    }
+    svg.appendChild(g);
+  }
+  globe(document.querySelector('.front .globe'), { cx: 45.5, cy: 30.5, r: 34, tilt: -18, edge: 0.24, meridian: 0.10, latitude: 0.075, equator: 0.16 });
+
+  // Optional verified phone or WhatsApp number: set data-phone on <body> (e.g. "+256 7xx xxx xxx").
+  (function () {
+    const phone = document.body.dataset.phone.trim();
+    if (!phone) return;
+    const li = document.querySelector('.back .contact .phone');
+    li.querySelector('.phone-number').textContent = phone;
+    li.hidden = false;
+  })();
+
+  if (new URLSearchParams(location.search).has('guides')) document.body.classList.add('guides');
+</script>
+</body>
+</html>
