@@ -2,6 +2,7 @@
 //   node build.mjs                 everything
 //   node build.mjs print pngs      only some stages: print, pngs, mockups, presentation, guides
 // Writes to out/:
+//   Saidah-Namusoke-business-card.pdf      the card to share: front and back at real size (85 x 55 mm), foil shown as finished.
 //   Saidah-Namusoke-card-presentation.pdf  the design presented: mockups, both faces, finishes and specification.
 //   Saidah-Namusoke-card-print.pdf         SEND TO THE PRINTER. 2 pages (front, back), 91 x 61 mm = 85 x 55 trim + 3 mm bleed,
 //                                          flat colours, vector, fonts embedded. Foil areas carry their gold colour.
@@ -132,6 +133,18 @@ if (want('mockups')) {
     await page.screenshot({ path: out(`Saidah-Namusoke-card-mockup-${scene}.jpg`), type: 'jpeg', quality: 92 });
     await ctx.close();
   }
+}
+
+// The card to share: one page per side at 85 x 55 mm, from the 600 dpi foil renders.
+if (want('card')) {
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  await page.setContent(`<!DOCTYPE html><html><head><base href="${srv.url}"><title>Saidah Namusoke, Pardus Luxury Escapes</title>
+    <style>@page { size: 85mm 55mm; margin: 0; } * { margin: 0; } img { display: block; width: 85mm; height: 55mm; break-after: page; } img:last-child { break-after: auto; }</style></head>
+    <body><img src="out/Saidah-Namusoke-card-front-foil.png" alt="Front"><img src="out/Saidah-Namusoke-card-back-foil.png" alt="Back"></body></html>`);
+  await page.evaluate(() => Promise.all([...document.images].map((im) => im.decode())));
+  await page.pdf({ path: out('Saidah-Namusoke-business-card.pdf'), preferCSSPageSize: true, printBackground: true });
+  await ctx.close();
 }
 
 // 4. Presentation PDF (16:9 pages).

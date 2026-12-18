@@ -29,6 +29,7 @@ and it is private until shared.
 
 | File | Use |
 | --- | --- |
+| `Saidah-Namusoke-business-card.pdf` | The card to share: front and back at real size (85 × 55 mm), foil shown as finished, 600 dpi. Not for printing. |
 | `Saidah-Namusoke-card-presentation.pdf` | The design presented in 8 pages: mockups, both faces annotated, the foil plates and the specification. For approval. |
 | `Saidah-Namusoke-card-print.pdf` | **Send this to the printer.** 2 pages (front, back), 91 × 61 mm: 85 × 55 mm trim plus 3 mm bleed. All vector, fonts embedded. Foil areas carry their gold colour. |
 | `Saidah-Namusoke-card-foil-plate.pdf` | **Send this with it.** The foil artwork: foil areas in solid black, same size and position. All vector. |
@@ -71,7 +72,7 @@ and it is private until shared.
 - `mockup.html?scene=hero|detail|front` lays the foil renders on travertine or navy felt, in CSS 3-D.
 - `presentation.html` is the presentation PDF.
 - `build.mjs` serves the folder locally (`serve.mjs`; CSS masks refuse `file://`) and prints every file
-  in `out/`. Run `node build.mjs print` (or `pngs`, `mockups`, `presentation`, `guides`) for one stage.
+  in `out/`. Run `node build.mjs print` (or `pngs`, `card`, `mockups`, `presentation`, `guides`) for one stage.
 
 ## Changing a detail
 
