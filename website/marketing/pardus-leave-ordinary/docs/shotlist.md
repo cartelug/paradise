@@ -1,8 +1,35 @@
-# Pardus Luxury Escapes, “Leave ordinary.”: shot list (for approval)
+# Pardus Luxury Escapes, “Leave ordinary.”: shot list (approved with music A; as built below)
 
-28.74 s · 117.37 bpm (beat = 0.5112 s) · 56 beats · formats: **9x16 (primary)**, 16x9, 1x1
+## As built (19 December 2026)
+
+The table further down is the approved plan, timed on the first tempo estimate. The film was built on the measured grid,
+and these are the differences:
+
+- **Grid.** “Let's Move” is exactly 120 bpm (beat 0.5 s), with the kick 30 ms into each beat. The edit is track beats
+  12–48, then 176 to the end (`audio/tools/cut_edit.py` writes `audio/music.wav` and `beats.json`): 29.0 s, 58 beats.
+  The drop is on b20 (10.03 s), the join on b36 (18.03 s, seamless), the final hit on b52 (26.03 s). The build is lifted
+  5 dB and returns to unity 25 ms before the drop.
+- **Hook.** The window lights up from the first frame; “Leave” lands on b1, “ordinary.” on b2.
+- **Routes.** Entebbe appears on b14; the five routes land on half beats, b15 to b17. The dive starts on b18 and resolves the
+  Maldives' atolls (approximate outlines at their real positions) before the light becomes the drop's flash.
+- **Montage transitions.** Hard cuts on b20 (flash), b22, b26, b30, b34; whips b23.6–24 and b31.6–32 (both shots on screen);
+  gold arc wipe b27.3–28; the founder's arch opens as an aperture b35.35–36. Each category word leaves before the next cut.
+- **Crops for brand safety.** Shot 5 is cropped right of the seaplane in every format (its airline livery never shows), so
+  the planned pan from the seaplane is gone. The 16:9 crop of shot 7 ends before the yacht's bow, where its name is painted.
+- **Founder and offer.** On b40 the arch becomes the Seychelles window at the same size and place, then settles; the side
+  windows follow on b40.25 and b40.5; the price plates **cut in on b41** and never move. 1:1 sets the windows as rows,
+  each price beside its window.
+- **End card.** Gold arc wipe b47.25–48; the logo is revealed b47.65–48.5; “Travel Curated, Around You” on b49.85; the
+  “Plan your escape” pill lands on the final hit (b52), then the URL and small print. The Earth's horizon rises, dim,
+  under the card. Everything holds still to 29.0 s.
+
+Critique rounds and scores: `docs/critique.md`.
+
+---
+
+28.74 s · 117.37 bpm (beat = 0.5112 s) · 56 beats · formats: **9x16 (primary)**, 16x9, 1x1 (plan timing; see As built)
 Music (option A, recommended): **“Let's Move”**, Michael Ramir C., Mixkit Stock Music Free License, cut on its own beat
-grid with one join on a matching phrase (track beats 10–46, then 174 to its natural ending; `audio/edit.json`).
+grid with one join on a matching phrase (as built: track beats 12–48, then 176 to its natural ending).
 VO: none. Every picture of a place is real licensed footage or the website's own photographs and artwork.
 
 Sections: build b0–20 · **drop b20** · groove b20–36 · join b36 (same groove, hi-hats return) · last bar b48 ·
@@ -56,7 +83,7 @@ website, **not TV or radio broadcast**: for a broadcast spot, the original code-
 the fallback.
 
 Music options (same pictures, re-timed to each track's grid; animatics in `out/pardus-leave-ordinary/animatic/`):
-- **A, “Let's Move”** (117 bpm, glamorous house, tagged “travel”). The drop is at 10.2 s, and it has the only clean ending
+- **A, “Let's Move”** (measured 120 bpm, glamorous house, tagged “travel”). The drop is at 10.2 s, and it has the only clean ending
   of the three (the music stops on b50). Recommended.
 - **B, “Golden Storm”** (129 bpm, elegant EDM). More energy, with an early drop at 6.5 s, then a long calm outro under
   the founder, offer and end card. It ends with a fade.
