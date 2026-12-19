@@ -11,3 +11,9 @@ out/
 
 # Presentation thumbnails, rebuilt by build.mjs.
 business-card/.cache/
+
+# Licensed stock footage and music for pardus-leave-ordinary: re-download with assets/fetch-footage.mjs
+# (provenance and licences in assets/footage.json). Extracted frame sequences are rebuilt by prepare.mjs.
+*/assets/footage/
+*/audio/source/
+*/assets/frames/
