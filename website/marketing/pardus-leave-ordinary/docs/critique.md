@@ -54,3 +54,10 @@ Worst three, fixed:
 3. **The re-cropped HD Islands shot would have been scaled up 1.9 times in the browser.** prepare.mjs now resamples any HD clip with lanczos and a light unsharp before the film sees it, as it already did for 9:16.
 
 All six scores are 8 or higher after three rounds: the film goes to final render.
+
+## After delivery: the founder wipe on 16x9 (19 December 2026)
+
+Found while building the 15 s cut: on 16x9 the arch aperture into the founder (35.35–36) stopped at 3.2x, which,
+centred on the arch at x 1410, never covered the left 386 px. That strip of the champagne shot disappeared in one
+frame on b36. `archWipe` now opens until the aperture holds all four frame corners (4.45x on 16x9). 9x16 and 1x1 already
+covered at 3.2x and are byte-identical (48 reference stills compared). `final_16x9.mp4` was re-rendered.

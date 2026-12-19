@@ -1,0 +1,67 @@
+{
+ "bpm": 120.0,
+ "period": 0.5,
+ "offset": 0.03,
+ "beats": [
+  0.03,
+  0.53,
+  1.03,
+  1.53,
+  2.03,
+  2.53,
+  3.03,
+  3.53,
+  4.03,
+  4.53,
+  5.03,
+  5.53,
+  6.03,
+  6.53,
+  7.03,
+  7.53,
+  8.03,
+  8.53,
+  9.03,
+  9.53,
+  10.03,
+  10.53,
+  11.03,
+  11.53,
+  12.03,
+  12.53,
+  13.03,
+  13.53,
+  14.03,
+  14.53
+ ],
+ "downbeats": [
+  0.03,
+  2.03,
+  4.03,
+  6.03,
+  8.03,
+  10.03,
+  12.03,
+  14.03
+ ],
+ "sections": [
+  {
+   "name": "build",
+   "beat": 0
+  },
+  {
+   "name": "drop",
+   "beat": 8
+  },
+  {
+   "name": "join",
+   "beat": 16
+  },
+  {
+   "name": "final hit",
+   "beat": 24
+  }
+ ],
+ "duration": 15.0,
+ "source": "Mixkit 836 Let's Move (Michael Ramir C.), track beats 24-40 + 184-end on the measured 120 bpm kick grid (audio/tools/cut_edit.py)"
+}
